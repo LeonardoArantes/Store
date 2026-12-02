@@ -152,11 +152,62 @@ spring.jpa.properties.hibernate.format_sql=true
 
 The `validate` option checks whether the database schema matches the entity mappings. It does not create or update tables.
 
+## Run with Docker
+
+Docker Compose files are split by responsibility: the PostgreSQL service is
+defined in the repository root (`docker-compose.yml`) so other projects can
+reuse the same database server, while this service's API is defined in
+`back-product-management/compose.yaml`.
+
+From the repository root, create the local environment file and start PostgreSQL:
+
+```powershell
+Copy-Item .env.example .env
+docker compose up -d
+```
+
+On Ubuntu or WSL, use `cp` to create the environment file instead:
+
+```bash
+cp .env.example .env
+docker compose up -d
+```
+
+Then build and start the API:
+
+```powershell
+docker compose -f back-product-management/compose.yaml up --build -d
+```
+
+The API listens on `http://localhost:8080` by default. PostgreSQL is exposed on
+`localhost:5432` for host tools; containers on the shared
+`store-shared-services` network connect to it at `store-postgres:5432`.
+The default database is `product_management`, with credentials configured by
+`DB_USERNAME` and `DB_PASSWORD` in `.env`. `APP_PORT` and `DB_PORT` can be
+changed to select different host ports.
+
+The root Compose file stores database data in the `postgres_data` volume. Its
+initialization script creates the `products` table when the volume is first
+created. The script does not run again for an already initialized volume.
+
+To stop the API and database while preserving database contents:
+
+```powershell
+docker compose -f back-product-management/compose.yaml down
+docker compose down
+```
+
+To follow the API logs:
+
+```powershell
+docker compose -f back-product-management/compose.yaml logs -f
+```
+
 ## Environment Configuration
 
-Database configuration is managed through environment variables loaded from a `.env` file.
+Database configuration is managed through environment variables in the repository root `.env` file.
 
-A `.env.example` file is planned to document the required variables and simplify environment setup.
+Use `.env.example` as the starting point for local configuration.
 
 Do not commit credentials or sensitive configuration values.
 
@@ -182,7 +233,6 @@ The following features are not implemented yet:
 - Product deactivation.
 - Swagger/OpenAPI documentation.
 - Database migrations.
-- Docker support.
 - Authentication and authorization.
 
 ## Development Roadmap
