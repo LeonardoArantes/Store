@@ -1,0 +1,22 @@
+services:
+  back-product-management:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: back-product-management:local
+    restart: unless-stopped
+    env_file:
+      - ../.env
+    environment:
+      DB_URL: jdbc:postgresql://store-postgres:5432/${DB_PRODUCT_MANAGEMENT:-product_management}
+      DB_USERNAME: ${DB_USERNAME:-store}
+      DB_PASSWORD: ${DB_PASSWORD:-store-local}
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    networks:
+      - shared-services
+
+networks:
+  shared-services:
+    name: store-shared-services
+    external: true

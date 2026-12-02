@@ -186,6 +186,23 @@ The default database is `product_management`, with credentials configured by
 `DB_USERNAME` and `DB_PASSWORD` in `.env`. `APP_PORT` and `DB_PORT` can be
 changed to select different host ports.
 
+## Tests
+
+The PostgreSQL integration test uses Testcontainers and requires Docker Engine
+to be running. Run it directly with Maven from `back-product-management`:
+
+```bash
+mvn test
+```
+
+To run the same Maven build in a container, from the repository root use:
+
+```bash
+docker compose -f back-product-management/compose.yaml --profile test run --rm test
+```
+
+The test runner mounts the Docker socket so Testcontainers can start PostgreSQL.
+
 The root Compose file stores database data in the `postgres_data` volume. Its
 initialization script creates the `products` table when the volume is first
 created. The script does not run again for an already initialized volume.

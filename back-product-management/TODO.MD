@@ -35,12 +35,12 @@
 - [X] Create `.env.example`.
 - [X] Implement Swagger/OpenAPI.
 - [ ] Document environment setup.
-- [ ] Document API endpoints.
+- [X] Document API endpoints(Swagger). 
 
 ## 6. Infrastructure and Security
 
-- [ ] Add Docker support.
-- [ ] Create Docker Compose configuration.
+- [X] Add Docker support.
+- [X] Create Docker Compose configuration.
 - [ ] Implement authentication.
 - [ ] Implement authorization.
 
