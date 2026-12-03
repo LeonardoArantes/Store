@@ -14,6 +14,8 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.PageRequest;
 
 import static br.com.back.product.management.factory.ProductFactory.createValidProductRequest;
 import static br.com.back.product.management.factory.ProductFactory.toProduct;
@@ -23,6 +25,8 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.BDDMockito.then;
 import static org.mockito.BDDMockito.willThrow;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.mockito.ArgumentMatchers.eq;
 
 @ExtendWith(MockitoExtension.class)
 @DisplayName("ProductAdapter")
@@ -74,5 +78,24 @@ public class ProductAdapterTest {
             assertThrows(DuplicateSkuException.class,
                     () -> productAdapter.save(product));
         }
+    }
+
+    @Test
+    @DisplayName("Should find products using the requested page")
+    void shouldFindProductsWithPagination() {
+        var product = toProduct(createValidProductRequest());
+        var entity = toProductEntity(product);
+        var pageable = PageRequest.of(0, 10);
+        given(repository.findAll(pageable)).willReturn(new PageImpl<>(java.util.List.of(entity), pageable, 25));
+        given(mapper.toDomain(entity)).willReturn(product);
+
+        var result = productAdapter.findAll(1, 10);
+
+        assertEquals(java.util.List.of(product), result.data());
+        assertEquals(1, result.page());
+        assertEquals(10, result.size());
+        assertEquals(25, result.totalElements());
+        assertEquals(3, result.totalPages());
+        then(repository).should().findAll(eq(pageable));
     }
 }

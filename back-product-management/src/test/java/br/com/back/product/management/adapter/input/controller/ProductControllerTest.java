@@ -3,7 +3,9 @@ package br.com.back.product.management.adapter.input.controller;
 import br.com.back.product.management.adapter.input.controller.dto.request.ProductRequest;
 import br.com.back.product.management.adapter.input.controller.mapper.ProductMapper;
 import br.com.back.product.management.core.model.Product;
+import br.com.back.product.management.core.model.ProductPage;
 import br.com.back.product.management.port.input.ProductManagementInputPort;
+import br.com.back.product.management.port.input.ProductListInputPort;
 import br.com.back.product.management.port.output.LoggerOutputPort;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -21,6 +23,8 @@ import java.math.BigDecimal;
 import java.util.Map;
 
 import static br.com.back.product.management.factory.ProductFactory.createValidProductRequest;
+import static br.com.back.product.management.factory.ProductFactory.createValidProductPage;
+import static br.com.back.product.management.factory.ProductFactory.createValidProductListResponse;
 import static br.com.back.product.management.factory.ProductFactory.toProduct;
 import static br.com.back.product.management.factory.ProductFactory.validPaylaod;
 import static org.mockito.ArgumentMatchers.any;
@@ -28,6 +32,7 @@ import static org.mockito.BDDMockito.given;
 import static org.mockito.BDDMockito.then;
 import static org.mockito.BDDMockito.willDoNothing;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -46,6 +51,9 @@ public class ProductControllerTest {
 
     @MockitoBean
     private ProductManagementInputPort productManagementInputPort;
+
+    @MockitoBean
+    private ProductListInputPort productListInputPort;
 
     @MockitoBean
     private LoggerOutputPort loggerOutputPort;
@@ -214,6 +222,25 @@ public class ProductControllerTest {
             then(productManagementInputPort).shouldHaveNoInteractions();
         }
 
+    }
+
+    @Test
+    @DisplayName("GET /products/list returns the requested page")
+    void shouldListProducts() throws Exception {
+        given(productListInputPort.listProducts(1, 10))
+                .willReturn(createValidProductPage());
+        given(productMapper.toListResponse(any(ProductPage.class)))
+                .willReturn(createValidProductListResponse());
+
+        mockMvc.perform(get("/products/list"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data[0].sku").value("PROD-0002"))
+                .andExpect(jsonPath("$.page").value(1))
+                .andExpect(jsonPath("$.size").value(10))
+                .andExpect(jsonPath("$.totalElements").value(1))
+                .andExpect(jsonPath("$.totalPages").value(1));
+
+        then(productListInputPort).should().listProducts(1, 10);
     }
 
     private ResultActions postProduct(Map<String, Object> payload) throws Exception {
