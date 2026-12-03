@@ -96,6 +96,53 @@ Category and brand are stored as simple string attributes. No entity relationshi
 
 ## API
 
+### List Products
+
+**Endpoint**
+
+`GET /products/list?page=1&size=10`
+
+Both query parameters are optional. `page` starts at `1` and defaults to `1`; `size` defaults to `10`.
+The response includes the selected page and size, the total number of products, and the total number of pages.
+When there are no products, the service returns `404` with the standard `errors` response.
+
+**Success Response**
+
+```json
+{
+  "data": [
+    {
+      "sku": "ddd4",
+      "name": "part 1",
+      "description": null,
+      "category": "parts",
+      "brand": "123456",
+      "barCode": "123456",
+      "costPrice": 10.00,
+      "sellPrice": 90.90,
+      "weight": 1.850
+    }
+  ],
+  "page": 1,
+  "size": 10,
+  "totalElements": 25,
+  "totalPages": 3
+}
+```
+
+**Not Found Response**
+
+```json
+{
+  "errors": [
+    {
+      "field": "n/a",
+      "message": "Products not found."
+    }
+  ]
+}
+```
+
 ### Create Product
 
 **Endpoint**

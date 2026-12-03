@@ -7,6 +7,20 @@ import org.springframework.stereotype.Component;
 @Component
 public class ProductRepositoryMapper {
 
+    public Product toDomain(ProductEntity entity) {
+        return new Product.Builder()
+                .SKU(entity.getSku())
+                .name(entity.getName())
+                .description(entity.getDescription())
+                .categoria(entity.getCategory())
+                .brand(entity.getBrand())
+                .barCode(entity.getBarCode())
+                .costPrice(entity.getCostPrice())
+                .sellPrice(entity.getSellPrice())
+                .weight(entity.getWeight())
+                .build();
+    }
+
     public ProductEntity toEntity(Product product) {
         return new ProductEntity(
                 product.getSKU(),

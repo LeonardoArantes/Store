@@ -5,4 +5,5 @@ import br.com.back.product.management.core.model.Product;
 public interface ProductManagementInputPort {
 
     void createProduct(Product product);
+
 }

@@ -73,4 +73,22 @@ class ProductAdapterPostgreSqlIntegrationTest {
         assertThrows(DuplicateSkuException.class, () -> productAdapter.save(product));
         assertEquals(1, productRepository.count());
     }
+
+    @Test
+    @DisplayName("Returns a paginated product page from PostgreSQL")
+    void shouldReturnPaginatedProducts() {
+        for (int index = 1; index <= 3; index++) {
+            var product = toProduct(createValidProductRequest());
+            product.setSKU("PROD-PAGE-" + index);
+            productAdapter.save(product);
+        }
+
+        var result = productAdapter.findAll(1, 2);
+
+        assertEquals(1, result.page());
+        assertEquals(2, result.size());
+        assertEquals(3, result.totalElements());
+        assertEquals(2, result.totalPages());
+        assertEquals(2, result.data().size());
+    }
 }

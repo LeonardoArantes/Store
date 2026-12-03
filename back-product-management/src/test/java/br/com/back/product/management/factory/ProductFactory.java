@@ -1,13 +1,16 @@
 package br.com.back.product.management.factory;
 
 import br.com.back.product.management.adapter.input.controller.dto.request.ProductRequest;
+import br.com.back.product.management.adapter.input.controller.dto.response.ProductListResponse;
 import br.com.back.product.management.adapter.input.controller.mapper.ProductMapper;
 import br.com.back.product.management.adapter.output.mapper.ProductRepositoryMapper;
 import br.com.back.product.management.adapter.output.repository.entity.ProductEntity;
 import br.com.back.product.management.core.model.Product;
+import br.com.back.product.management.core.model.ProductPage;
 
 import java.math.BigDecimal;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class ProductFactory {
@@ -45,6 +48,15 @@ public class ProductFactory {
 
     public static ProductEntity toProductEntity(Product product) {
         return new ProductRepositoryMapper().toEntity(product);
+    }
+
+    public static ProductPage createValidProductPage() {
+        var product = toProduct(createValidProductRequest());
+        return new ProductPage(List.of(product), 1, 10, 1, 1);
+    }
+
+    public static ProductListResponse createValidProductListResponse() {
+        return new ProductMapper().toListResponse(createValidProductPage());
     }
 
 }

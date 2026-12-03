@@ -20,4 +20,5 @@ public class ProductManagementUsecase implements ProductManagementInputPort {
         logger.info(String.format("Creating product %s", product.getName()));
         repository.save(product);
     }
+
 }

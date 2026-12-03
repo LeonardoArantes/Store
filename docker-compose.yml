@@ -1,0 +1,29 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_PRODUCT_MANAGEMENT:-product_management}
+      POSTGRES_USER: ${DB_USERNAME:-store}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-store-local}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      shared-services:
+        aliases:
+          - store-postgres
+
+volumes:
+  postgres_data:
+
+networks:
+  shared-services:
+    name: store-shared-services
