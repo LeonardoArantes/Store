@@ -22,7 +22,7 @@
 - [ ] Implement product update.
 - [ ] Implement product deactivation (soft delete).
 - [ ] Implement product search by SKU.
-- [ ] Implement product listing.
+- [X] Implement paginated product listing.
 
 ## 4. Database Management
 
