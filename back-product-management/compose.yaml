@@ -5,18 +5,11 @@ services:
       dockerfile: Dockerfile
     image: back-product-management:local
     restart: unless-stopped
+    network_mode: host
     env_file:
       - ../.env
     environment:
-      DB_URL: jdbc:postgresql://store-postgres:5432/${DB_PRODUCT_MANAGEMENT:-product_management}
-      DB_USERNAME: ${DB_USERNAME:-store}
-      DB_PASSWORD: ${DB_PASSWORD:-store-local}
+      SPRING_FLYWAY_BASELINE_ON_MIGRATE: "true"
+      SPRING_FLYWAY_BASELINE_VERSION: "3"
     ports:
       - "${APP_PORT:-8080}:8080"
-    networks:
-      - shared-services
-
-networks:
-  shared-services:
-    name: store-shared-services
-    external: true
