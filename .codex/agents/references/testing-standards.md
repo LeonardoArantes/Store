@@ -20,6 +20,7 @@ Before writing tests:
 2. Read the configured `<excludes>`.
 3. Respect the exclusions exactly.
 4. Do not add, remove, or change exclusions without explicit user approval.
+5. verify the coverage by jacoco installed on the project: path: \store\<nome-do-serviço>\target\site\jacoco\index.html
 
 The currently supplied exclusion list is:
 
