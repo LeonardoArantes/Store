@@ -100,11 +100,17 @@ Category and brand are stored as simple string attributes. No entity relationshi
 
 **Endpoint**
 
-`GET /products/list?page=1&size=10`
+`GET /product/list?page=1&size=10`
 
 Both query parameters are optional. `page` starts at `1` and defaults to `1`; `size` defaults to `10`.
 The response includes the selected page and size, the total number of products, and the total number of pages.
 When there are no products, the service returns `404` with the standard `errors` response.
+
+### Update product active status
+
+`PATCH /product/{sku}` accepts `{"isActive": true}` to reactivate a product or `{"isActive": false}` to discontinue it. The endpoint returns `200` with the product name and resulting state. Repeating the current state returns `409`; an unknown SKU returns `404`.
+
+The `products.is_active` column defaults to `true`. Flyway applies database migrations automatically when the application starts. Existing Docker databases without Flyway history are baselined at version 3, so migration V4 adds this column while keeping existing products active. Empty databases are initialized by the versioned migrations; Docker's PostgreSQL initialization script creates the table first for newly initialized volumes. Existing list endpoints continue returning products without filtering by active status.
 
 **Success Response**
 
@@ -185,7 +191,9 @@ Persistence is implemented through:
 - `JpaRepository`.
 - Database-generated identifiers using `GenerationType.IDENTITY`.
 
-The current database schema is created manually using SQL.
+The database schema is managed with Flyway SQL migrations in
+`src/main/resources/db/migration`. Flyway runs pending migrations at application
+startup, before Hibernate validates the schema.
 
 ### JPA Configuration
 
@@ -201,23 +209,21 @@ The `validate` option checks whether the database schema matches the entity mapp
 
 ## Run with Docker
 
-Docker Compose files are split by responsibility: the PostgreSQL service is
-defined in the repository root (`docker-compose.yml`) so other projects can
-reuse the same database server, while this service's API is defined in
-`back-product-management/compose.yaml`.
+The API runs in Docker and connects to PostgreSQL installed on the host
+computer. This Compose file does not start a PostgreSQL container.
 
-From the repository root, create the local environment file and start PostgreSQL:
+From the repository root, create the local environment file:
 
 ```powershell
 Copy-Item .env.example .env
-docker compose up -d
+# Set DB_PASSWORD in .env to the password of the local PostgreSQL user.
 ```
 
 On Ubuntu or WSL, use `cp` to create the environment file instead:
 
 ```bash
 cp .env.example .env
-docker compose up -d
+# Set DB_PASSWORD in .env to the password of the local PostgreSQL user.
 ```
 
 Then build and start the API:
@@ -226,12 +232,14 @@ Then build and start the API:
 docker compose -f back-product-management/compose.yaml up --build -d
 ```
 
-The API listens on `http://localhost:8080` by default. PostgreSQL is exposed on
-`localhost:5432` for host tools; containers on the shared
-`store-shared-services` network connect to it at `store-postgres:5432`.
-The default database is `product_management`, with credentials configured by
-`DB_USERNAME` and `DB_PASSWORD` in `.env`. `APP_PORT` and `DB_PORT` can be
-changed to select different host ports.
+The API listens on `http://localhost:8080` by default. In the container,
+Compose builds the database URL from `DB_HOST_DOCKER`, `DB_PORT`, and
+`DB_PRODUCT_MANAGEMENT`; the default is
+`jdbc:postgresql://host.docker.internal:5432/product_management_db`.
+`DB_HOST=localhost` and `DB_URL` in `.env` are for applications running
+directly on the host. The local PostgreSQL server must be running, listen on
+the configured port, allow connections from Docker, and contain the configured
+database and user. Set `DB_PASSWORD` in `.env`; do not commit that file.
 
 ## Tests
 
@@ -250,15 +258,10 @@ docker compose -f back-product-management/compose.yaml --profile test run --rm t
 
 The test runner mounts the Docker socket so Testcontainers can start PostgreSQL.
 
-The root Compose file stores database data in the `postgres_data` volume. Its
-initialization script creates the `products` table when the volume is first
-created. The script does not run again for an already initialized volume.
-
-To stop the API and database while preserving database contents:
+To stop the API:
 
 ```powershell
 docker compose -f back-product-management/compose.yaml down
-docker compose down
 ```
 
 To follow the API logs:
@@ -269,7 +272,7 @@ docker compose -f back-product-management/compose.yaml logs -f
 
 ## Environment Configuration
 
-Database configuration is managed through environment variables in the repository root `.env` file.
+Database configuration is managed through environment variables in the repository root `.env` file. For Docker, `DB_HOST_DOCKER` defaults to `host.docker.internal`; for applications running directly on the computer, use `DB_HOST=localhost` and the corresponding `DB_URL`.
 
 Use `.env.example` as the starting point for local configuration.
 

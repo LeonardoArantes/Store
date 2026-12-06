@@ -26,6 +26,26 @@ public final class ProductExamples {
         }
         """;
 
+    public static final String ACTIVE_STATUS_REQUEST = """
+        {
+          "isActive": false
+        }
+        """;
+
+    public static final String DISCONTINUED_RESPONSE = """
+        {
+          "code": "0001",
+          "message": "The product air intake is discontinued"
+        }
+        """;
+
+    public static final String ACTIVE_RESPONSE = """
+        {
+          "code": "0001",
+          "message": "The product air intake is active"
+        }
+        """;
+
     public static final String VALIDATION_ERROR = """
         {
              "errors": [

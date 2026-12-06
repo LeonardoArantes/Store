@@ -4,6 +4,7 @@ import br.com.back.product.management.adapter.input.controller.dto.response.erro
 import br.com.back.product.management.adapter.input.controller.dto.response.errorResponse.Errors;
 import br.com.back.product.management.core.exception.DuplicateSkuException;
 import br.com.back.product.management.core.exception.ProductNotFoundException;
+import br.com.back.product.management.core.exception.ProductAlreadyInRequestedStateException;
 import br.com.back.product.management.port.output.LoggerOutputPort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -12,6 +13,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import java.util.List;
+import jakarta.validation.ConstraintViolationException;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -30,13 +32,32 @@ public class GlobalExceptionHandler {
                 .stream()
                 .map(fieldError -> new Errors(
                         fieldError.getField(),
-                        fieldError.getDefaultMessage()
+                        fieldError.getDefaultMessage().replace("{}", fieldError.getField())
                 ))
                 .toList();
 
         return ResponseEntity
                 .status(HttpStatus.BAD_REQUEST)
                 .body(new ErrorResponse(erros));
+    }
+
+    @ExceptionHandler(ConstraintViolationException.class)
+    public ResponseEntity<ErrorResponse> handleConstraintViolationException(ConstraintViolationException exception) {
+        List<Errors> errors = exception.getConstraintViolations().stream()
+                .map(violation -> {
+                    String path = violation.getPropertyPath().toString();
+                    String field = path.substring(path.lastIndexOf('.') + 1);
+                    return new Errors(field, violation.getMessage().replace("{}", field));
+                })
+                .toList();
+        return ResponseEntity.badRequest().body(new ErrorResponse(errors));
+    }
+
+    @ExceptionHandler(ProductAlreadyInRequestedStateException.class)
+    public ResponseEntity<ErrorResponse> handleProductAlreadyInRequestedState(
+            ProductAlreadyInRequestedStateException exception) {
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(new ErrorResponse(List.of(new Errors("n/a", exception.getMessage()))));
     }
 
     @ExceptionHandler(DuplicateSkuException.class)

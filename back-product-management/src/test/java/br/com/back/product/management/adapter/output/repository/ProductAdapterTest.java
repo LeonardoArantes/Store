@@ -4,6 +4,7 @@ package br.com.back.product.management.adapter.output.repository;
 import br.com.back.product.management.adapter.output.mapper.ProductRepositoryMapper;
 import br.com.back.product.management.adapter.output.repository.entity.ProductEntity;
 import br.com.back.product.management.core.exception.DuplicateSkuException;
+import br.com.back.product.management.core.exception.ProductNotFoundException;
 import br.com.back.product.management.core.model.Product;
 import br.com.back.product.management.port.output.LoggerOutputPort;
 import org.junit.jupiter.api.BeforeEach;
@@ -27,6 +28,9 @@ import static org.mockito.BDDMockito.then;
 import static org.mockito.BDDMockito.willThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import java.util.Optional;
 
 @ExtendWith(MockitoExtension.class)
 @DisplayName("ProductAdapter")
@@ -97,5 +101,50 @@ public class ProductAdapterTest {
         assertEquals(25, result.totalElements());
         assertEquals(3, result.totalPages());
         then(repository).should().findAll(eq(pageable));
+    }
+
+    @Test
+    @DisplayName("Should update and return product active status")
+    void shouldUpdateActiveStatus() {
+        var product = toProduct(createValidProductRequest());
+        product.setActive(false);
+        var entity = toProductEntity(product);
+        given(repository.updateActiveStatusIfDifferent(product.getSKU(), false)).willReturn(1);
+        given(repository.findBySku(product.getSKU())).willReturn(Optional.of(entity));
+        given(mapper.toDomain(entity)).willReturn(product);
+
+        var result = productAdapter.updateActiveStatus(product.getSKU(), false);
+
+        assertFalse(entity.isActive());
+        assertEquals(product, result.product());
+        assertTrue(result.changed());
+        then(repository).should().updateActiveStatusIfDifferent(product.getSKU(), false);
+    }
+
+    @Test
+    @DisplayName("Should fail to update active status when product no longer exists")
+    void shouldFailToUpdateMissingProduct() {
+        var product = toProduct(createValidProductRequest());
+        given(repository.updateActiveStatusIfDifferent(product.getSKU(), false)).willReturn(0);
+        given(repository.findBySku(product.getSKU())).willReturn(Optional.empty());
+
+        assertThrows(ProductNotFoundException.class,
+                () -> productAdapter.updateActiveStatus(product.getSKU(), false));
+        then(repository).should().updateActiveStatusIfDifferent(product.getSKU(), false);
+    }
+
+    @Test
+    @DisplayName("Should indicate when the requested status was already set")
+    void shouldIndicateUnchangedStatus() {
+        var product = toProduct(createValidProductRequest());
+        var entity = toProductEntity(product);
+        given(repository.updateActiveStatusIfDifferent(product.getSKU(), true)).willReturn(0);
+        given(repository.findBySku(product.getSKU())).willReturn(Optional.of(entity));
+        given(mapper.toDomain(entity)).willReturn(product);
+
+        var result = productAdapter.updateActiveStatus(product.getSKU(), true);
+
+        assertFalse(result.changed());
+        assertEquals(product, result.product());
     }
 }
