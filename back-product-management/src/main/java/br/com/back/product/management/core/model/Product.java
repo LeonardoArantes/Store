@@ -13,6 +13,7 @@ public class Product {
     private BigDecimal costPrice;
     private BigDecimal sellPrice;
     private BigDecimal weight;
+    private boolean isActive;
 
     public Product(Builder builder) {
         this.SKU = builder.SKU;
@@ -24,6 +25,7 @@ public class Product {
         this.costPrice = builder.costPrice;
         this.sellPrice = builder.sellPrice;
         this.weight = builder.weight;
+        this.isActive = builder.isActive;
     }
 
     public String getSKU() {
@@ -98,6 +100,14 @@ public class Product {
         this.weight = weight;
     }
 
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setActive(boolean active) {
+        isActive = active;
+    }
+
     public static class Builder {
         private String SKU;
         private String name;
@@ -108,6 +118,7 @@ public class Product {
         private BigDecimal costPrice;
         private BigDecimal sellPrice;
         private BigDecimal weight;
+        private boolean isActive = true;
 
         public Builder() {
         }
@@ -154,6 +165,11 @@ public class Product {
 
         public Builder weight(BigDecimal weight) {
             this.weight = weight;
+            return this;
+        }
+
+        public Builder isActive(boolean isActive) {
+            this.isActive = isActive;
             return this;
         }
 

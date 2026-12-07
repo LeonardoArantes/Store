@@ -2,6 +2,8 @@ package br.com.back.product.management.config;
 
 import br.com.back.product.management.core.usecase.ProductManagementUsecase;
 import br.com.back.product.management.core.usecase.ProductListUsecase;
+import br.com.back.product.management.core.usecase.DeactivateProductUsecase;
+import br.com.back.product.management.port.input.DeactivateProductInputPort;
 import br.com.back.product.management.port.input.ProductManagementInputPort;
 import br.com.back.product.management.port.input.ProductListInputPort;
 import br.com.back.product.management.port.output.LoggerOutputPort;
@@ -26,5 +28,13 @@ public class BeanConfig {
             LoggerOutputPort logger
     ) {
         return new ProductListUsecase(repository, logger);
+    }
+
+    @Bean
+    public DeactivateProductInputPort deactivateProductInputPort(
+            ProductRepositoryOutputPort repository,
+            LoggerOutputPort logger
+    ) {
+        return new DeactivateProductUsecase(repository, logger);
     }
 }

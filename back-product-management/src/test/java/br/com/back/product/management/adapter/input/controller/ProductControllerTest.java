@@ -4,8 +4,11 @@ import br.com.back.product.management.adapter.input.controller.dto.request.Produ
 import br.com.back.product.management.adapter.input.controller.mapper.ProductMapper;
 import br.com.back.product.management.core.model.Product;
 import br.com.back.product.management.core.model.ProductPage;
+import br.com.back.product.management.core.exception.ProductNotFoundException;
+import br.com.back.product.management.core.exception.ProductAlreadyInRequestedStateException;
 import br.com.back.product.management.port.input.ProductManagementInputPort;
 import br.com.back.product.management.port.input.ProductListInputPort;
+import br.com.back.product.management.port.input.DeactivateProductInputPort;
 import br.com.back.product.management.port.output.LoggerOutputPort;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -33,6 +36,7 @@ import static org.mockito.BDDMockito.then;
 import static org.mockito.BDDMockito.willDoNothing;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -54,6 +58,9 @@ public class ProductControllerTest {
 
     @MockitoBean
     private ProductListInputPort productListInputPort;
+
+    @MockitoBean
+    private DeactivateProductInputPort deactivateProductInputPort;
 
     @MockitoBean
     private LoggerOutputPort loggerOutputPort;
@@ -232,7 +239,7 @@ public class ProductControllerTest {
         given(productMapper.toListResponse(any(ProductPage.class)))
                 .willReturn(createValidProductListResponse());
 
-        mockMvc.perform(get("/products/list"))
+        mockMvc.perform(get("/product/list"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data[0].sku").value("PROD-0002"))
                 .andExpect(jsonPath("$.page").value(1))
@@ -241,6 +248,90 @@ public class ProductControllerTest {
                 .andExpect(jsonPath("$.totalPages").value(1));
 
         then(productListInputPort).should().listProducts(1, 10);
+    }
+
+    @Test
+    @DisplayName("PATCH /product/{sku} discontinues product")
+    void shouldDiscontinueProduct() throws Exception {
+        var product = toProduct(createValidProductRequest());
+        product.setActive(false);
+        given(deactivateProductInputPort.deactivateProduct(product.getSKU(), false)).willReturn(product);
+
+        mockMvc.perform(patch("/product/{sku}", product.getSKU())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of("isActive", false))))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.code").value("0001"))
+                .andExpect(jsonPath("$.message").value("The product " + product.getName() + " is discontinued"));
+
+        then(deactivateProductInputPort).should().deactivateProduct(product.getSKU(), false);
+    }
+
+    @Test
+    @DisplayName("PATCH /product/{sku} reactivates product")
+    void shouldReactivateProduct() throws Exception {
+        var product = toProduct(createValidProductRequest());
+        given(deactivateProductInputPort.deactivateProduct(product.getSKU(), true)).willReturn(product);
+
+        mockMvc.perform(patch("/product/{sku}", product.getSKU())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of("isActive", true))))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.message").value("The product " + product.getName() + " is active"));
+
+        then(deactivateProductInputPort).should().deactivateProduct(product.getSKU(), true);
+    }
+
+    @Test
+    @DisplayName("PATCH /product/{sku} requires isActive")
+    void shouldRequireIsActive() throws Exception {
+        mockMvc.perform(patch("/product/{sku}", "sku-1")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors[0].field").value("isActive"))
+                .andExpect(jsonPath("$.errors[0].message").value("the isActive field is required"));
+
+        then(deactivateProductInputPort).shouldHaveNoInteractions();
+    }
+
+    @Test
+    @DisplayName("PATCH /product/{sku} requires a nonblank SKU")
+    void shouldRequireSku() throws Exception {
+        mockMvc.perform(patch("/product/{sku}", " ")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"isActive\":false}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors[0].field").value("sku"))
+                .andExpect(jsonPath("$.errors[0].message").value("the sku parameter is required"));
+
+        then(deactivateProductInputPort).shouldHaveNoInteractions();
+    }
+
+    @Test
+    @DisplayName("PATCH /product/{sku} returns 404 when product does not exist")
+    void shouldReturnNotFoundForUnknownSku() throws Exception {
+        given(deactivateProductInputPort.deactivateProduct("missing", false))
+                .willThrow(new ProductNotFoundException("The product was not found"));
+
+        mockMvc.perform(patch("/product/{sku}", "missing")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"isActive\":false}"))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.errors[0].message").value("The product was not found"));
+    }
+
+    @Test
+    @DisplayName("PATCH /product/{sku} returns 409 when product is already discontinued")
+    void shouldReturnConflictForRepeatedDiscontinuation() throws Exception {
+        given(deactivateProductInputPort.deactivateProduct("sku-1", false))
+                .willThrow(new ProductAlreadyInRequestedStateException(false));
+
+        mockMvc.perform(patch("/product/{sku}", "sku-1")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"isActive\":false}"))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.errors[0].message").value("The product is already discontinued"));
     }
 
     private ResultActions postProduct(Map<String, Object> payload) throws Exception {

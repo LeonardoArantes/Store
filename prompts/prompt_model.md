@@ -26,7 +26,7 @@
 
 **arquitetura:** hexagonal / MVC
 
-**desenho do fluxo:** controller >> usecase >> repository
+**desenho do fluxo:** <controller >> usecase >> repository>
 
 **nomenclatura:** <padrão de nomes de classes, métodos, pacotes, rotas e campos>
 
@@ -155,7 +155,7 @@
 
 **cenários de teste obrigatórios:** <sucesso e cada caso de erro, unitário/integração>
 
-**cobertura mínima esperada:** 90% - verificável pelo jacoco instalado no projeto: path: **\store\<nome-do-serviço>\target\site\jacoco
+**cobertura mínima esperada:** 90%
 
 **exemplos de cenários:**
 
@@ -168,7 +168,6 @@
 
 [ ]	cenários de teste obrigatórios: unitário para controller, usecase e repository / integração com a base
 [ ]	cobertura mínima esperada: 90% relatório jacoco
-[ ]	critérios de aceite: mvn clean install compila e todos os testes passam
 ---
 
 ## 11. Documentação e entrega
@@ -193,7 +192,3 @@
 - Uso de mappers e DTOs auxiliares
 - Nomes de métodos privados
 - Organização de pacotes dentro do padrão definido
-
-**protocolo de ambiguidade:** se faltar informação de negócio, **pare e pergunte, sem inferir**. Liste as dúvidas antes de escrever qualquer código.
-
-**formato da entrega:** ao finalizar, informe: arquivos criados/alterados, decisões de código tomadas por você, e qualquer ponto em que ficou em dúvida.

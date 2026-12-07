@@ -41,6 +41,9 @@ public class ProductEntity {
     @Column(name = "weight", nullable = false, length = 20)
     BigDecimal weight;
 
+    @Column(name = "is_active", nullable = false)
+    boolean isActive = true;
+
 
     public ProductEntity() {
     }
@@ -135,5 +138,13 @@ public class ProductEntity {
 
     public void setWeight(BigDecimal weight) {
         this.weight = weight;
+    }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setActive(boolean active) {
+        isActive = active;
     }
 }

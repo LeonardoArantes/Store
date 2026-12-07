@@ -15,20 +15,20 @@
 - [X] Create Use Case unit tests.
 - [X] Create Controller tests.
 - [X] Create Repository tests.
-- [ ] Create PostgreSQL integration tests.
+- [X] Create PostgreSQL integration tests.
 
 ## 3. Product Operations
 
 - [ ] Implement product update.
-- [ ] Implement product deactivation (soft delete).
-- [ ] Implement product search by SKU.
+- [X] Implement product deactivation (soft delete).
+- [X] Implement product search by SKU.
 - [X] Implement paginated product listing.
 
 ## 4. Database Management
 
-- [ ] Add Flyway.
-- [ ] Create the initial database migration.
-- [ ] Version future database changes.
+- [X] Add Flyway.
+- [X] Create the initial database migration.
+- [X] Version future database changes.
 
 ## 5. Documentation and Configuration
 
@@ -44,6 +44,10 @@
 - [ ] Implement authentication.
 - [ ] Implement authorization.
 
+
+## 7. Improvements
+
+- [ ] add a validation to numbers, return the error 'the field {} only accepts numbers'
 ---
 
 **Note:** Physical product deletion is not planned. Product records must be preserved for historical purposes.

@@ -18,11 +18,12 @@ public class ProductRepositoryMapper {
                 .costPrice(entity.getCostPrice())
                 .sellPrice(entity.getSellPrice())
                 .weight(entity.getWeight())
+                .isActive(entity.isActive())
                 .build();
     }
 
     public ProductEntity toEntity(Product product) {
-        return new ProductEntity(
+        var entity = new ProductEntity(
                 product.getSKU(),
                 product.getName(),
                 product.getDescription(),
@@ -33,6 +34,8 @@ public class ProductRepositoryMapper {
                 product.getSellPrice(),
                 product.getWeight()
         );
+        entity.setActive(product.isActive());
+        return entity;
     }
 
 }

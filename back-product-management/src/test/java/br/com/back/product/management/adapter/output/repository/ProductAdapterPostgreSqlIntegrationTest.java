@@ -15,8 +15,10 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 import static br.com.back.product.management.factory.ProductFactory.createValidProductRequest;
 import static br.com.back.product.management.factory.ProductFactory.toProduct;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @SpringBootTest(properties = "spring.jpa.hibernate.ddl-auto=create-drop")
 @Testcontainers
@@ -61,6 +63,7 @@ class ProductAdapterPostgreSqlIntegrationTest {
         assertEquals(product.getName(), savedProduct.getName());
         assertEquals(product.getCostPrice(), savedProduct.getCostPrice());
         assertEquals(product.getSellPrice(), savedProduct.getSellPrice());
+        assertTrue(savedProduct.isActive());
         assertEquals(1, productRepository.count());
     }
 
@@ -90,5 +93,20 @@ class ProductAdapterPostgreSqlIntegrationTest {
         assertEquals(3, result.totalElements());
         assertEquals(2, result.totalPages());
         assertEquals(2, result.data().size());
+    }
+
+    @Test
+    @DisplayName("Updates a product active status in PostgreSQL")
+    void shouldUpdateProductActiveStatus() {
+        var product = toProduct(createValidProductRequest());
+        productAdapter.save(product);
+        var update = productAdapter.updateActiveStatus(product.getSKU(), false);
+        var repeatedUpdate = productAdapter.updateActiveStatus(product.getSKU(), false);
+
+        var persisted = productRepository.findBySku(product.getSKU()).orElseThrow();
+
+        assertTrue(update.changed());
+        assertFalse(repeatedUpdate.changed());
+        assertFalse(persisted.isActive());
     }
 }
