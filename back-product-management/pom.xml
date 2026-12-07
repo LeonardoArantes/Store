@@ -40,7 +40,7 @@
 	<scm>
 		<connection>scm:git:https://github.com/LeonardoArantes/Store</connection>
 		<tag>HEAD</tag>
-		<url>https://github.com/SEU-USUARIO/SEU-REPOSITORIO</url>
+		<url>https://github.com/LeonardoArantes/Store</url>
 	</scm>
 	<properties>
 		<java.version>25</java.version>
