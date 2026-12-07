@@ -34,7 +34,7 @@
 
 - [X] Create `.env.example`.
 - [X] Implement Swagger/OpenAPI.
-- [ ] Document environment setup.
+- [X] Document environment setup.
 - [X] Document API endpoints(Swagger). 
 
 ## 6. Infrastructure and Security
@@ -48,6 +48,7 @@
 ## 7. Improvements
 
 - [ ] add a validation to numbers, return the error 'the field {} only accepts numbers'
+- [ ] create a CI/CD pipeline on github sonar/mend for code quality and dependency control
 ---
 
 **Note:** Physical product deletion is not planned. Product records must be preserved for historical purposes.
