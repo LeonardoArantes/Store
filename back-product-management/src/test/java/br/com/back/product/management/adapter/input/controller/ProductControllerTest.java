@@ -229,6 +229,20 @@ public class ProductControllerTest {
             then(productManagementInputPort).shouldHaveNoInteractions();
         }
 
+        @Test
+        @DisplayName("Should return Only numbers are accepted in this field")
+        void ShouldReturnOnlyNumbersAreAccepted() throws Exception {
+            var productRequest = validPaylaod();
+            productRequest.put("costPrice", "asd");
+
+            postProduct(productRequest)
+                    .andExpect(status().isBadRequest())
+                    .andExpect(jsonPath("$.errors[?(@.field == 'costPrice')].message")
+                            .value("Only numbers are accepted in this field."));
+
+            then(productManagementInputPort).shouldHaveNoInteractions();
+        }
+
     }
 
     @Test

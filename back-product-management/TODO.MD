@@ -47,8 +47,10 @@
 
 ## 7. Improvements
 
-- [ ] add a validation to numbers, return the error 'the field {} only accepts numbers'
-- [ ] create a CI/CD pipeline on github sonar/mend for code quality and dependency control
+- [X] add a validation to numbers, return the error 'Only numbers are accepted in this field.'
+- [X] create a CI pipeline on github sonar/mend for code quality and dependency control
+- [ ] create a CD pipeline on github to deploy the application on the cloud
+- [ ] add lombok to remove boiler plate code
 ---
 
 **Note:** Physical product deletion is not planned. Product records must be preserved for historical purposes.

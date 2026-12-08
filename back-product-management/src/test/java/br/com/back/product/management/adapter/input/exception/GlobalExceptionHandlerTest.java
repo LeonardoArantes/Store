@@ -14,12 +14,17 @@ import org.springframework.http.HttpStatus;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.context.MessageSource;
+import tools.jackson.databind.exc.InvalidFormatException;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.BDDMockito.then;
+import static org.mockito.Mockito.mock;
 
 @ExtendWith(MockitoExtension.class)
 class GlobalExceptionHandlerTest {
@@ -50,6 +55,24 @@ class GlobalExceptionHandlerTest {
 
         assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
         assertEquals(new ErrorResponse(List.of(new Errors("sku", "SKU is required."))), response.getBody());
+    }
+
+    @Test
+    void returnsInvalidRequestBodyWhenInvalidNumberHasNoFieldPath() {
+        var messageSource = mock(MessageSource.class);
+        var invalidFormatException = mock(InvalidFormatException.class);
+        var unreadableException = mock(HttpMessageNotReadableException.class);
+        given(invalidFormatException.getTargetType()).willAnswer(invocation -> BigDecimal.class);
+        given(invalidFormatException.getPath()).willReturn(List.of());
+        given(unreadableException.getCause()).willReturn(invalidFormatException);
+        given(messageSource.getMessage("0027", null, java.util.Locale.ENGLISH))
+                .willReturn("Invalid request body.");
+        var handlerWithMessageSource = new GlobalExceptionHandler(logger, messageSource);
+
+        var response = handlerWithMessageSource.handleHttpMessageNotReadableException(unreadableException);
+
+        assertEquals(HttpStatus.BAD_REQUEST, response.getStatusCode());
+        assertEquals(new ErrorResponse(List.of(new Errors("n/a", "Invalid request body."))), response.getBody());
     }
 
     @Test
