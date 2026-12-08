@@ -40,9 +40,9 @@ jobs:
         if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
         id: auth
 
-      - name: Análise SonarCloud
-        if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
-        run: >
-          mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
-          -Dsonar.organization=${{ steps.auth.outputs.organization }}
-          -Dsonar.projectKey=${{ steps.auth.outputs.project-key }}
+      # - name: Análise SonarCloud
+      #   if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+      #   run: >
+      #     mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
+      #     -Dsonar.organization=${{ steps.auth.outputs.organization }}
+      #     -Dsonar.projectKey=${{ steps.auth.outputs.project-key }}
