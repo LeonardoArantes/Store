@@ -27,8 +27,10 @@ public class ProductController implements ProductSwagger {
     private final LoggerOutputPort logger;
     private final DeactivateProductInputPort deactivateProductInputPort;
 
-    public ProductController(ProductMapper productMapper, ProductManagementInputPort productManagementInputPort,
-                             ObjectProvider<ProductListInputPort> productListInputPort, LoggerOutputPort logger,
+    public ProductController(ProductMapper productMapper,
+                             ProductManagementInputPort productManagementInputPort,
+                             ObjectProvider<ProductListInputPort> productListInputPort,
+                             LoggerOutputPort logger,
                              DeactivateProductInputPort deactivateProductInputPort) {
         this.productMapper = productMapper;
         this.productManagementInputPort = productManagementInputPort;
