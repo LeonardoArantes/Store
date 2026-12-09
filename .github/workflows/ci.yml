@@ -36,12 +36,12 @@ jobs:
       - name: Build e testes
         run: mvn -B verify
 
-      - uses: SonarSource/sonarqube-auth-action@v1.2
+      - uses: SonarSource/sonarqube-auth-action@b372e2c2930aadfcc4f4399446da1e12772709ad # v1.2
         if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
         id: auth
 
       - name: Análise SonarCloud
-        if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+        if: always() && github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
         run: >
          mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
          -Dsonar.organization=${{ steps.auth.outputs.organization }}
