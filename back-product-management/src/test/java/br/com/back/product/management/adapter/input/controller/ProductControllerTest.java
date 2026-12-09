@@ -242,7 +242,6 @@ public class ProductControllerTest {
 
             then(productManagementInputPort).shouldHaveNoInteractions();
         }
-
     }
 
     @Test

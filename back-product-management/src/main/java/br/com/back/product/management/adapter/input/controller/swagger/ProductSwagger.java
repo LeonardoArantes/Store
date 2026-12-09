@@ -4,7 +4,6 @@ import br.com.back.product.management.adapter.input.controller.dto.request.Produ
 import br.com.back.product.management.adapter.input.controller.dto.request.ProductActiveRequest;
 import br.com.back.product.management.adapter.input.controller.dto.response.ProductResponse;
 import br.com.back.product.management.adapter.input.controller.dto.response.ProductListResponse;
-import br.com.back.product.management.adapter.input.controller.dto.response.errorResponse.ErrorResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.ExampleObject;

@@ -50,7 +50,7 @@
 - [X] add a validation to numbers, return the error 'Only numbers are accepted in this field.'
 - [X] create a CI pipeline on github sonar/mend for code quality and dependency control
 - [ ] create a CD pipeline on github to deploy the application on the cloud
-- [ ] add lombok to remove boiler plate code
+- [X] add lombok to remove boiler plate code
 ---
 
 **Note:** Physical product deletion is not planned. Product records must be preserved for historical purposes.
