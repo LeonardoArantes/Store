@@ -1,0 +1,2 @@
+ALTER TABLE products
+    ALTER COLUMN weight TYPE NUMERIC(38, 3);
