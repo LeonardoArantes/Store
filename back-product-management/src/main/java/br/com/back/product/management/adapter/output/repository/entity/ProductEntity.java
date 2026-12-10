@@ -42,7 +42,7 @@ public class ProductEntity {
     @Column(name = "sell_price", nullable = false, precision = 12, scale = 2)
     BigDecimal sellPrice;
 
-    @Column(name = "weight", nullable = false, length = 20)
+    @Column(name = "weight", nullable = false, precision = 38, scale = 3)
     BigDecimal weight;
 
     @Column(name = "is_active", nullable = false)

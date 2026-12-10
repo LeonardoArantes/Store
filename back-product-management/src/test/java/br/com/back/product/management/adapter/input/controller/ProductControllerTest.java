@@ -9,6 +9,7 @@ import br.com.back.product.management.core.exception.ProductAlreadyInRequestedSt
 import br.com.back.product.management.port.input.ProductManagementInputPort;
 import br.com.back.product.management.port.input.ProductListInputPort;
 import br.com.back.product.management.port.input.DeactivateProductInputPort;
+import br.com.back.product.management.port.input.UpdateProductInputPort;
 import br.com.back.product.management.port.output.LoggerOutputPort;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
@@ -37,6 +38,7 @@ import static org.mockito.BDDMockito.willDoNothing;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -61,6 +63,9 @@ public class ProductControllerTest {
 
     @MockitoBean
     private DeactivateProductInputPort deactivateProductInputPort;
+
+    @MockitoBean
+    private UpdateProductInputPort updateProductInputPort;
 
     @MockitoBean
     private LoggerOutputPort loggerOutputPort;
@@ -351,5 +356,52 @@ public class ProductControllerTest {
         return mockMvc.perform(post("/product/create")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(objectMapper.writeValueAsString(payload)));
+    }
+
+    @Test
+    @DisplayName("PUT /product/update updates a product and returns message only")
+    void shouldUpdateProduct() throws Exception {
+        var product = toProduct(createValidProductRequest());
+        given(productMapper.toDomain(any(ProductRequest.class))).willReturn(product);
+
+        mockMvc.perform(put("/product/update")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(validPaylaod())))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.message").value("product updated"))
+                .andExpect(jsonPath("$.code").doesNotExist());
+
+        then(updateProductInputPort).should().updateProduct(product);
+    }
+
+    @Test
+    @DisplayName("PUT /product/update validates using ProductRequest")
+    void shouldValidateUpdateRequest() throws Exception {
+        var payload = validPaylaod();
+        payload.put("sku", "");
+
+        mockMvc.perform(put("/product/update")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(payload)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors[?(@.field == 'sku')].message")
+                        .value("SKU is required."));
+
+        then(updateProductInputPort).shouldHaveNoInteractions();
+    }
+
+    @Test
+    @DisplayName("PUT /product/update returns 404 when product does not exist")
+    void shouldReturnNotFoundWhenUpdatingMissingProduct() throws Exception {
+        var product = toProduct(createValidProductRequest());
+        given(productMapper.toDomain(any(ProductRequest.class))).willReturn(product);
+        org.mockito.BDDMockito.willThrow(new ProductNotFoundException("The product was not found"))
+                .given(updateProductInputPort).updateProduct(product);
+
+        mockMvc.perform(put("/product/update")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(validPaylaod())))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.errors[0].message").value("The product was not found"));
     }
 }

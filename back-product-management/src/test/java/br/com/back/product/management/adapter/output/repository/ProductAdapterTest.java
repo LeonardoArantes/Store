@@ -28,6 +28,7 @@ import static org.mockito.BDDMockito.then;
 import static org.mockito.BDDMockito.willThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.never;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import java.util.Optional;
@@ -82,6 +83,31 @@ public class ProductAdapterTest {
             assertThrows(DuplicateSkuException.class,
                     () -> productAdapter.save(product));
         }
+    }
+
+    @Test
+    @DisplayName("Should update product fields without changing active status")
+    void shouldUpdateExistingProduct() {
+        var product = toProduct(createValidProductRequest());
+        var entity = toProductEntity(product);
+        entity.setActive(false);
+        given(repository.findBySku(product.getSKU())).willReturn(Optional.of(entity));
+        given(repository.save(entity)).willReturn(entity);
+
+        productAdapter.update(product);
+
+        assertFalse(entity.isActive());
+        then(repository).should().save(entity);
+    }
+
+    @Test
+    @DisplayName("Should not insert a missing product during update")
+    void shouldNotInsertMissingProduct() {
+        var product = toProduct(createValidProductRequest());
+        given(repository.findBySku(product.getSKU())).willReturn(Optional.empty());
+
+        assertThrows(ProductNotFoundException.class, () -> productAdapter.update(product));
+        then(repository).should(never()).save(any(ProductEntity.class));
     }
 
     @Test
