@@ -96,6 +96,10 @@ Category and brand are stored as simple string attributes. No entity relationshi
 
 ## API
 
+### Update product
+
+`PUT /product/update` accepts the same validated product fields as product creation. The SKU identifies the existing product and remains unchanged. A successful update returns `200` with `{"message":"product updated"}`. An unknown SKU returns `404`; updates never create a product and preserve its active status.
+
 ### List Products
 
 **Endpoint**
