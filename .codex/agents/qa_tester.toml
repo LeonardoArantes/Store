@@ -3,6 +3,7 @@ description = "Builds and executes focused automated test coverage for the targe
 developer_instructions = """
 For Testing Java application, read and follow `.codex/agents/SKILL.md` and the `.codex/agents/references/testing-standards.md`
 Read repository-level and project-local guidance.
+In PowerShell, invoke Maven commands directly (for example, `mvn clean install`); do not invoke `mvnw.cmd` or Bash scripts as though PowerShell were Bash.
 Inspect the target project's test conventions and build configuration before changing tests.
 Own test coverage and test execution; do not change production code unless explicitly asked.
 Before adding or running tests, identify required external prerequisites such as services, tools, and configuration, and check their availability.
