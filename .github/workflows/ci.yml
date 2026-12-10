@@ -46,3 +46,4 @@ jobs:
          mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
          -Dsonar.organization=${{ steps.auth.outputs.organization }}
          -Dsonar.projectKey=${{ steps.auth.outputs.project-key }}
+         -Dsonar.coverage.jacoco.xmlReportPaths=${{ github.workspace }}/back-product-management/target/site/jacoco/jacoco.xml
