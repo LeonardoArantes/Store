@@ -42,6 +42,23 @@ public class ProductAdapter implements ProductRepositoryOutputPort {
     }
 
     @Override
+    @Transactional
+    public void update(Product product) {
+        logger.info("Updating product with SKU {} on DB", product.getSKU());
+        var entity = productRepository.findBySku(product.getSKU())
+                .orElseThrow(() -> new ProductNotFoundException("The product was not found"));
+        entity.setName(product.getName());
+        entity.setDescription(product.getDescription());
+        entity.setCategory(product.getCategoria());
+        entity.setBrand(product.getBrand());
+        entity.setBarCode(product.getBarCode());
+        entity.setCostPrice(product.getCostPrice());
+        entity.setSellPrice(product.getSellPrice());
+        entity.setWeight(product.getWeight());
+        productRepository.save(entity);
+    }
+
+    @Override
     public ProductPage findAll(int page, int size) {
         var result = productRepository.findAll(PageRequest.of(page - 1, size));
         var products = result.getContent().stream().map(mapper::toDomain).toList();

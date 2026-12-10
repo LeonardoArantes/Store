@@ -109,4 +109,34 @@ class ProductAdapterPostgreSqlIntegrationTest {
         assertFalse(repeatedUpdate.changed());
         assertFalse(persisted.isActive());
     }
+
+    @Test
+    @DisplayName("Updates product details without inserting or changing active status")
+    void shouldUpdateProductDetails() {
+        var product = toProduct(createValidProductRequest());
+        productAdapter.save(product);
+        productAdapter.updateActiveStatus(product.getSKU(), false);
+        product.setName("Updated product name");
+        product.setCostPrice(new java.math.BigDecimal("3300.00"));
+        product.setWeight(new java.math.BigDecimal("2.100"));
+
+        productAdapter.update(product);
+
+        var persisted = productRepository.findBySku(product.getSKU()).orElseThrow();
+        assertEquals("Updated product name", persisted.getName());
+        assertEquals(new java.math.BigDecimal("3300.00"), persisted.getCostPrice());
+        assertEquals(new java.math.BigDecimal("2.100"), persisted.getWeight());
+        assertFalse(persisted.isActive());
+        assertEquals(1, productRepository.count());
+    }
+
+    @Test
+    @DisplayName("Does not create a product when updating an unknown SKU")
+    void shouldNotInsertUnknownProductDuringUpdate() {
+        var product = toProduct(createValidProductRequest());
+
+        assertThrows(br.com.back.product.management.core.exception.ProductNotFoundException.class,
+                () -> productAdapter.update(product));
+        assertEquals(0, productRepository.count());
+    }
 }

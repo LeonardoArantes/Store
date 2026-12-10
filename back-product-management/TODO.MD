@@ -19,7 +19,7 @@
 
 ## 3. Product Operations
 
-- [ ] Implement product update.
+- [X] Implement product update.
 - [X] Implement product deactivation (soft delete).
 - [X] Implement product search by SKU.
 - [X] Implement paginated product listing.

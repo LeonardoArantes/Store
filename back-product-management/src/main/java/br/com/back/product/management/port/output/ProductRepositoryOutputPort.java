@@ -9,6 +9,8 @@ public interface ProductRepositoryOutputPort {
 
     void save(Product product);
 
+    void update(Product product);
+
     ProductPage findAll(int page, int size);
 
     ProductStatusUpdate updateActiveStatus(String sku, boolean isActive);

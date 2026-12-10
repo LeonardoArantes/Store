@@ -1,6 +1,7 @@
 package br.com.back.product.management.core.usecase;
 
 import br.com.back.product.management.core.exception.DuplicateSkuException;
+import br.com.back.product.management.core.exception.ProductNotFoundException;
 import br.com.back.product.management.factory.ProductFactory;
 import br.com.back.product.management.port.output.LoggerOutputPort;
 import br.com.back.product.management.port.output.ProductRepositoryOutputPort;
@@ -53,6 +54,27 @@ public class ProductManagementUsecaseTest {
 
         assertThrows(DuplicateSkuException.class,
                 () -> productManagementUsecase.createProduct(product));
+    }
+
+    @Test
+    @DisplayName("Should send product update to repository")
+    void shouldUpdateProduct() {
+        var product = ProductFactory.toProduct(ProductFactory.createValidProductRequest());
+
+        new UpdateProductUsecase(repository, logger).updateProduct(product);
+
+        then(repository).should().update(product);
+    }
+
+    @Test
+    @DisplayName("Should propagate error when updated product is not found")
+    void shouldPropagateMissingProductDuringUpdate() {
+        var product = ProductFactory.toProduct(ProductFactory.createValidProductRequest());
+        willThrow(new ProductNotFoundException("The product was not found"))
+                .given(repository).update(product);
+
+        assertThrows(ProductNotFoundException.class,
+                () -> new UpdateProductUsecase(repository, logger).updateProduct(product));
     }
 
 }
