@@ -7,6 +7,7 @@ import br.com.back.product.management.adapter.input.controller.dto.response.Prod
 import br.com.back.product.management.adapter.input.controller.dto.response.UpdateProductResponse;
 import br.com.back.product.management.adapter.input.controller.mapper.ProductMapper;
 import br.com.back.product.management.adapter.input.controller.swagger.ProductSwagger;
+import br.com.back.product.management.core.model.Product;
 import br.com.back.product.management.port.input.DeactivateProductInputPort;
 import br.com.back.product.management.port.input.ProductListInputPort;
 import br.com.back.product.management.port.input.ProductManagementInputPort;
@@ -22,6 +23,11 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @Validated
 public class ProductController implements ProductSwagger {
+
+    private static final String SKU = "sku";
+    private static final String ACTIVE = "is active";
+    private static final String DISCONTINUED = "is discontinued";
+    private static final String PRODUCT_DISCONTINUED = "The product %s %s";
 
     private final ProductMapper productMapper;
     private final ProductManagementInputPort productManagementInputPort;
@@ -68,13 +74,22 @@ public class ProductController implements ProductSwagger {
 
     @Override
     public ResponseEntity<ProductResponse> deactivateProduct(
-            @PathVariable("sku") String sku,
+            @PathVariable(SKU) String sku,
             ProductActiveRequest request
     ) {
         logger.info("Received request to update active status for product {}", sku);
         var product = deactivateProductInputPort.deactivateProduct(sku, request.isActive());
-        String stateMessage = product.isActive() ? "is active" : "is discontinued";
-        return ResponseEntity.ok(new ProductResponse("0001",
-                String.format("The product %s %s", product.getName(), stateMessage)));
+        String stateMessage = productStatus(product.isActive());
+        return ResponseEntity.ok(productResponse(product, stateMessage));
+    }
+
+    private String productStatus(boolean isActive) {
+        return isActive ? ACTIVE : DISCONTINUED;
+    }
+
+    private ProductResponse productResponse(Product product, String  stateMessage) {
+        return new ProductResponse("0001",
+                String.format(PRODUCT_DISCONTINUED,
+                        product.getName(), stateMessage));
     }
 }
