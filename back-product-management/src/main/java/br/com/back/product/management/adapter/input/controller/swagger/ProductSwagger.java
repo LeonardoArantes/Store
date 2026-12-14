@@ -4,7 +4,6 @@ import br.com.back.product.management.adapter.input.controller.dto.request.Produ
 import br.com.back.product.management.adapter.input.controller.dto.request.ProductActiveRequest;
 import br.com.back.product.management.adapter.input.controller.dto.response.ProductResponse;
 import br.com.back.product.management.adapter.input.controller.dto.response.ProductListResponse;
-import br.com.back.product.management.adapter.input.controller.dto.response.UpdateProductResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.ExampleObject;
@@ -54,7 +53,7 @@ public interface ProductSwagger {
             @ApiResponse(responseCode = "404", description = "The product was not found")
     })
     @PutMapping("/product/update")
-    ResponseEntity<UpdateProductResponse> updateProduct(@RequestBody @Valid ProductRequest request);
+    ResponseEntity<ProductResponse> updateProduct(@RequestBody @Valid ProductRequest request);
 
     @Operation(summary = "Lista produtos", description = "Retorna produtos com paginação")
     @ApiResponses({
