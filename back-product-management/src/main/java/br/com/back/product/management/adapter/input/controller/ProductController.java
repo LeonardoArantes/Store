@@ -23,7 +23,6 @@ import org.springframework.web.bind.annotation.RestController;
 @Validated
 public class ProductController implements ProductSwagger {
 
-    private static final String SKU = "sku";
     private static final String ACTIVE = "is active";
     private static final String DISCONTINUED = "is discontinued";
     private static final String PRODUCT_DISCONTINUED = "The product %s %s";
@@ -73,7 +72,7 @@ public class ProductController implements ProductSwagger {
 
     @Override
     public ResponseEntity<ProductResponse> deactivateProduct(
-            @PathVariable(SKU) String sku,
+            String sku,
             ProductActiveRequest request
     ) {
         logger.info("Received request to update active status for product {}", sku);
