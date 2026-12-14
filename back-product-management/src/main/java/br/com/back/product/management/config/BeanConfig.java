@@ -1,6 +1,6 @@
 package br.com.back.product.management.config;
 
-import br.com.back.product.management.core.usecase.ProductManagementUsecase;
+import br.com.back.product.management.core.usecase.CreateProductUsecase;
 import br.com.back.product.management.core.usecase.ProductListUsecase;
 import br.com.back.product.management.core.usecase.DeactivateProductUsecase;
 import br.com.back.product.management.core.usecase.UpdateProductUsecase;
@@ -21,7 +21,7 @@ public class BeanConfig {
             ProductRepositoryOutputPort repository,
             LoggerOutputPort logger
     ) {
-        return new ProductManagementUsecase(repository, logger);
+        return new CreateProductUsecase(repository, logger);
     }
 
     @Bean
