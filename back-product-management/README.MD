@@ -179,7 +179,6 @@ The `products.is_active` column defaults to `true`. Flyway applies database migr
 
 ```json
 {
-  "code": "0001",
   "message": "Product Created"
 }
 ```

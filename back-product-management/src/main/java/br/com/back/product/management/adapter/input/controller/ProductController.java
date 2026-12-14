@@ -4,7 +4,6 @@ import br.com.back.product.management.adapter.input.controller.dto.request.Produ
 import br.com.back.product.management.adapter.input.controller.dto.request.ProductRequest;
 import br.com.back.product.management.adapter.input.controller.dto.response.ProductListResponse;
 import br.com.back.product.management.adapter.input.controller.dto.response.ProductResponse;
-import br.com.back.product.management.adapter.input.controller.dto.response.UpdateProductResponse;
 import br.com.back.product.management.adapter.input.controller.mapper.ProductMapper;
 import br.com.back.product.management.adapter.input.controller.swagger.ProductSwagger;
 import br.com.back.product.management.core.model.Product;
@@ -54,15 +53,15 @@ public class ProductController implements ProductSwagger {
     public ResponseEntity<ProductResponse> createProduct(ProductRequest request) {
         logger.info("Received request to create product");
         productManagementInputPort.createProduct(productMapper.toDomain(request));
-        ProductResponse response = new ProductResponse("0001", "Product Created");
+        ProductResponse response = new ProductResponse("Product Created");
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
     @Override
-    public ResponseEntity<UpdateProductResponse> updateProduct(ProductRequest request) {
+    public ResponseEntity<ProductResponse> updateProduct(ProductRequest request) {
         logger.info("Received request to update product with SKU {}", request.sku());
         updateProductInputPort.updateProduct(productMapper.toDomain(request));
-        return ResponseEntity.ok(new UpdateProductResponse("product updated"));
+        return ResponseEntity.ok(new ProductResponse("product updated"));
     }
 
     @Override
@@ -88,8 +87,7 @@ public class ProductController implements ProductSwagger {
     }
 
     private ProductResponse productResponse(Product product, String  stateMessage) {
-        return new ProductResponse("0001",
-                String.format(PRODUCT_DISCONTINUED,
+        return new ProductResponse(String.format(PRODUCT_DISCONTINUED,
                         product.getName(), stateMessage));
     }
 }
