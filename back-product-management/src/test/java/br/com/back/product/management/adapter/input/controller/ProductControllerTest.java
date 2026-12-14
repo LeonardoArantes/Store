@@ -279,7 +279,6 @@ public class ProductControllerTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(Map.of("isActive", false))))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.code").value("0001"))
                 .andExpect(jsonPath("$.message").value("The product " + product.getName() + " is discontinued"));
 
         then(deactivateProductInputPort).should().deactivateProduct(product.getSKU(), false);

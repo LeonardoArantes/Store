@@ -59,7 +59,7 @@ public class ProductEntity {
          BigDecimal costPrice,
          BigDecimal sellPrice,
          BigDecimal weight) {
-this.sku = sku;
+        this.sku = sku;
         this.name = name;
         this.description = description;
         this.category = category;
