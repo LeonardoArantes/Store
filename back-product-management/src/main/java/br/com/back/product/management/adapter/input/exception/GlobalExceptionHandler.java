@@ -24,6 +24,10 @@ import jakarta.validation.ConstraintViolationException;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
+    private static final String ONLY_NUMBERS_ALLOWED = "0026";
+    private static final String INVALID_REQUEST_BODY = "0027";
+    private static final String NOT_APPLICABLE = "n/a";
+
     private final MessageSource messageSource;
 
     private final LoggerOutputPort logger;
@@ -41,7 +45,15 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ErrorResponse> handleValidationException(MethodArgumentNotValidException exception) {
 
-        List<Errors> erros = exception.getBindingResult()
+        List<Errors> erros = listingErrors(exception);
+
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(new ErrorResponse(erros));
+    }
+
+    private List<Errors> listingErrors(MethodArgumentNotValidException exception) {
+        return exception.getBindingResult()
                 .getFieldErrors()
                 .stream()
                 .map(fieldError -> new Errors(
@@ -49,42 +61,56 @@ public class GlobalExceptionHandler {
                         fieldError.getDefaultMessage().replace("{}", fieldError.getField())
                 ))
                 .toList();
-
-        return ResponseEntity
-                .status(HttpStatus.BAD_REQUEST)
-                .body(new ErrorResponse(erros));
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ErrorResponse> handleHttpMessageNotReadableException(
             HttpMessageNotReadableException exception) {
         InvalidFormatException invalidFormatException = findInvalidBigDecimalFormat(exception);
-        if (invalidFormatException == null || invalidFormatException.getPath().isEmpty()) {
-            return ResponseEntity.badRequest()
-                    .body(new ErrorResponse(List.of(new Errors(
-                            "n/a",
-                            messageSource.getMessage("0027", null, Locale.ENGLISH)
-                    ))));
+        if (isInvalidFormatException(invalidFormatException)) {
+            return determineError(
+                    NOT_APPLICABLE,
+                    INVALID_REQUEST_BODY);
         }
+        return determineError(
+                getField(invalidFormatException),
+                ONLY_NUMBERS_ALLOWED);
+    }
 
-        String field = invalidFormatException.getPath()
-                .getLast()
-                .getPropertyName();
+    private boolean isInvalidFormatException(InvalidFormatException invalidFormatException){
+        return invalidFormatException == null || invalidFormatException.getPath().isEmpty();
+    }
+
+    private ResponseEntity<ErrorResponse> determineError(String field, String code) {
         return ResponseEntity.badRequest()
                 .body(new ErrorResponse(List.of(new Errors(
                         field,
-                        messageSource.getMessage("0026", null, Locale.ENGLISH)
+                        messageSource.getMessage(code, null, Locale.ENGLISH)
                 ))));
+    }
+
+    private String getField(InvalidFormatException exception) {
+        return exception.getPath()
+                .getLast()
+                .getPropertyName();
     }
 
     private InvalidFormatException findInvalidBigDecimalFormat(Throwable exception) {
         Throwable cause = exception;
         while (cause != null) {
-            if (cause instanceof InvalidFormatException invalidFormatException
-                    && BigDecimal.class.equals(invalidFormatException.getTargetType())) {
-                return invalidFormatException;
+            InvalidFormatException invalidFormat = checkInvalidFormatException(cause);
+            if ( invalidFormat != null) {
+                return invalidFormat;
             }
             cause = cause.getCause();
+        }
+        return null;
+    }
+
+    private InvalidFormatException checkInvalidFormatException(Throwable cause){
+        if(cause instanceof InvalidFormatException invalidFormatException
+                && BigDecimal.class.equals(invalidFormatException.getTargetType())) {
+            return invalidFormatException;
         }
         return null;
     }
