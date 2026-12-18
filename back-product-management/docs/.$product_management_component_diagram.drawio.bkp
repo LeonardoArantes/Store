@@ -1,13 +1,13 @@
 <mxfile host="Electron" pages="3">
   <diagram id="vqUVogD_bwJDcmD2RQxX" name="store">
-    <mxGraphModel dx="393" dy="234" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="4681" pageHeight="3300" math="0" shadow="0">
+    <mxGraphModel dx="1704" dy="1013" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="4681" pageHeight="3300" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="hYwlHl8W7XbgaFJMpgic-1" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.database;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#0000CC;" value="&lt;div&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;br&gt;&lt;/font&gt;&lt;/div&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;b&gt;&lt;div&gt;&lt;b style=&quot;background-color: transparent;&quot;&gt;products&lt;/b&gt;&lt;/div&gt;&lt;/b&gt;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 6px;&quot;&gt;[Container: PostgreSQL database scheme]&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 6px;&quot;&gt;&lt;br&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font size=&quot;1&quot;&gt;Products information&lt;/font&gt;&lt;/div&gt;" vertex="1">
+        <mxCell id="hYwlHl8W7XbgaFJMpgic-1" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.database;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#0000CC;" value="&lt;div&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;br&gt;&lt;/font&gt;&lt;/div&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;b&gt;&lt;div&gt;&lt;b style=&quot;background-color: transparent;&quot;&gt;products&lt;/b&gt;&lt;/div&gt;&lt;/b&gt;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 6px;&quot;&gt;[Container: PostgreSQL database scheme]&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-size: x-small; background-color: transparent; color: light-dark(rgb(0, 0, 204), rgb(212, 212, 255));&quot;&gt;Products information&lt;/span&gt;&lt;/div&gt;" vertex="1">
           <mxGeometry height="120" width="190" x="2390" y="1190" as="geometry" />
         </mxCell>
-        <mxCell id="jYQbL5oD_QD9E4rnaD2c-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#0000CC;" value="&lt;b&gt;Product Repository&lt;/b&gt;&lt;div&gt;&lt;font style=&quot;font-size: 8px;&quot;&gt;component jpa/spring&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 7px;&quot;&gt;&lt;br&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;responsible for database operations: save, update, list, findby and soft delete&lt;/font&gt;&lt;/div&gt;" vertex="1">
+        <mxCell id="jYQbL5oD_QD9E4rnaD2c-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#0000CC;" value="&lt;b&gt;back-product-management&lt;/b&gt;&lt;div&gt;&lt;font style=&quot;font-size: 8px;&quot;&gt;component jpa/spring&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 7px;&quot;&gt;&lt;br&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;backend implementation for operations on products database&lt;/font&gt;&lt;/div&gt;" vertex="1">
           <mxGeometry height="70" width="190" x="2390" y="880" as="geometry" />
         </mxCell>
         <mxCell id="jYQbL5oD_QD9E4rnaD2c-3" edge="1" parent="1" source="jYQbL5oD_QD9E4rnaD2c-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;dashed=1;" target="hYwlHl8W7XbgaFJMpgic-1">
@@ -15,6 +15,56 @@
         </mxCell>
         <mxCell id="9jmWyX8uML4mJGCR5VdZ-1" connectable="0" parent="jYQbL5oD_QD9E4rnaD2c-3" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,textOpacity,labelBorderWidth,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontColor=#0000CC;" value="Find&lt;div&gt;List&lt;/div&gt;&lt;div&gt;Update&lt;/div&gt;&lt;div&gt;Create&lt;/div&gt;&lt;div&gt;SoftDelete&lt;/div&gt;" vertex="1">
           <mxGeometry relative="1" x="-0.2017" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="A8mvg8B1sNCs6DwJZadn-1" edge="1" parent="1" source="hYwlHl8W7XbgaFJMpgic-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;innerLoopWaypoints=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="hYwlHl8W7XbgaFJMpgic-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="A8mvg8B1sNCs6DwJZadn-2" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.database;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#0000CC;" value="&lt;div&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;br&gt;&lt;/font&gt;&lt;/div&gt;&lt;font style=&quot;&quot;&gt;&lt;b style=&quot;&quot;&gt;&lt;div style=&quot;&quot;&gt;&lt;b style=&quot;background-color: transparent;&quot;&gt;&lt;font style=&quot;font-size: 17px;&quot;&gt;stock&lt;/font&gt;&lt;/b&gt;&lt;/div&gt;&lt;/b&gt;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 6px;&quot;&gt;[Container: PostgreSQL database scheme]&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;stock information of products i.e: amount and reservations&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="120" width="190" x="1980" y="1485" as="geometry" />
+        </mxCell>
+        <mxCell id="A8mvg8B1sNCs6DwJZadn-4" edge="1" parent="1" source="A8mvg8B1sNCs6DwJZadn-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;dashed=1;" target="A8mvg8B1sNCs6DwJZadn-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="3l3toKU0Ihv9vwztdp9j-7" connectable="0" parent="A8mvg8B1sNCs6DwJZadn-4" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontColor=#0000CC;" value="upsert" vertex="1">
+          <mxGeometry relative="1" x="-0.0864" y="2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="A8mvg8B1sNCs6DwJZadn-3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#0000CC;" value="&lt;b&gt;back-stock-management&lt;/b&gt;&lt;div&gt;&lt;font style=&quot;font-size: 8px;&quot;&gt;component jpa/spring&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 7px;&quot;&gt;&lt;br&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;backend implementation for operations on stock database&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="190" x="2390" y="1510" as="geometry" />
+        </mxCell>
+        <mxCell id="store-new-back-purchase-management" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#0000CC;" value="&lt;b&gt;back-purchase-management&lt;/b&gt;&lt;div&gt;&lt;font style=&quot;font-size: 8px;&quot;&gt;component Java 25 / Spring / JPA / RabbitMQ&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 7px;&quot;&gt;&lt;br&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;Manages product purchases&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="190" x="2720" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="store-new-order-db" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.database;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#0000CC;" value="&lt;div&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;br&gt;&lt;/font&gt;&lt;/div&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;b&gt;Order&lt;/b&gt;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 6px;&quot;&gt;[Container: PostgreSQL database scheme]&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 6px;&quot;&gt;&lt;br&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-size: x-small;&quot;&gt;Stores and updates purchase orders&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="120" width="190" x="2720" y="1190" as="geometry" />
+        </mxCell>
+        <mxCell id="store-new-purchase-order-edge" edge="1" parent="1" source="store-new-back-purchase-management" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=classic;endFill=1;fontColor=#0000CC;" target="store-new-order-db" value="saves&lt;br&gt;updates">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="3l3toKU0Ihv9vwztdp9j-4" edge="1" parent="1" source="3l3toKU0Ihv9vwztdp9j-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;dashed=1;" target="A8mvg8B1sNCs6DwJZadn-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="3l3toKU0Ihv9vwztdp9j-6" connectable="0" parent="3l3toKU0Ihv9vwztdp9j-4" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontColor=#0000CC;" value="Consumes" vertex="1">
+          <mxGeometry relative="1" x="-0.0294" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="3l3toKU0Ihv9vwztdp9j-1" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.direct_data;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#0000CC;" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;b&gt;update-stock&lt;/b&gt;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 8px;&quot;&gt;[RabbitMQ]&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;transport the message to stock&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="190" x="2720" y="1510" as="geometry" />
+        </mxCell>
+        <mxCell id="3l3toKU0Ihv9vwztdp9j-2" edge="1" parent="1" source="store-new-back-purchase-management" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;dashed=1;" target="3l3toKU0Ihv9vwztdp9j-1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2960" y="915" />
+              <mxPoint x="2960" y="1545" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="3l3toKU0Ihv9vwztdp9j-3" connectable="0" parent="3l3toKU0Ihv9vwztdp9j-2" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontColor=#0000CC;" value="publishes" vertex="1">
+          <mxGeometry relative="1" x="-0.0752" y="-2" as="geometry">
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
@@ -189,6 +239,178 @@
         </mxCell>
         <mxCell id="6vjYqbFve7q555EBnJ83-38" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#66B2FF;" value="&lt;b&gt;UI&lt;/b&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 8px;&quot;&gt;component Typescript/Angular&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 7px;&quot;&gt;&lt;br&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;backoffice inteface for product management&amp;nbsp;&lt;/font&gt;&lt;/div&gt;" vertex="1">
           <mxGeometry height="70" width="190" x="500" y="120" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="_9NSJpIzjt7NYRrBH05N" name="back-stock-management">
+    <mxGraphModel dx="1683" dy="1001" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="4681" pageHeight="3300" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="fv3sbJ6zsjo5ZStQyk5i-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;fontColor=#66B2FF;movable=0;resizable=0;rotatable=0;deletable=0;editable=0;locked=1;connectable=0;" value="&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;&lt;b&gt;back-product-management&lt;/b&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;white-space: pre;&quot;&gt;&#x9;&lt;/span&gt;(Container)&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="570" width="1070" x="430" y="570" as="geometry" />
+        </mxCell>
+        <mxCell id="fv3sbJ6zsjo5ZStQyk5i-2" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.database;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#3399FF;" value="&lt;div&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;br&gt;&lt;/font&gt;&lt;/div&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;b&gt;&lt;div&gt;&lt;b style=&quot;background-color: transparent; color: light-dark(rgb(51, 153, 255), rgb(43, 130, 218));&quot;&gt;products&lt;/b&gt;&lt;/div&gt;&lt;/b&gt;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 6px;&quot;&gt;[Container: PostgreSQL database scheme]&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 6px;&quot;&gt;&lt;br&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font size=&quot;1&quot;&gt;Products information&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="130" width="200" x="865" y="1250" as="geometry" />
+        </mxCell>
+        <mxCell id="fv3sbJ6zsjo5ZStQyk5i-3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#66B2FF;" value="&lt;b&gt;Product Repository&lt;/b&gt;&lt;div&gt;&lt;font style=&quot;font-size: 8px;&quot;&gt;component jpa/spring&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 7px;&quot;&gt;&lt;br&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;responsible for database operations: save, update, list, findby and soft delete&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="190" x="865" y="920" as="geometry" />
+        </mxCell>
+        <mxCell id="fv3sbJ6zsjo5ZStQyk5i-4" edge="1" parent="1" source="fv3sbJ6zsjo5ZStQyk5i-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;dashed=1;shadow=1;" target="fv3sbJ6zsjo5ZStQyk5i-2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="965" y="1060" />
+              <mxPoint x="965" y="1060" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fv3sbJ6zsjo5ZStQyk5i-5" connectable="0" parent="fv3sbJ6zsjo5ZStQyk5i-4" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontColor=#66B2FF;spacing=0;" value="&lt;font style=&quot;font-size: 8px;&quot;&gt;Reads from and write to DB&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 8px;&quot;&gt;[Jpa / Postgresql]&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.1739" y="2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fv3sbJ6zsjo5ZStQyk5i-6" edge="1" parent="1" source="fv3sbJ6zsjo5ZStQyk5i-14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="540" y="770" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fv3sbJ6zsjo5ZStQyk5i-7" connectable="0" parent="fv3sbJ6zsjo5ZStQyk5i-6" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontColor=#66B2FF;" value="&lt;font style=&quot;font-size: 7px;&quot;&gt;Requests creation of new product&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.7018" y="-2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fv3sbJ6zsjo5ZStQyk5i-8" edge="1" parent="1" source="fv3sbJ6zsjo5ZStQyk5i-14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="965" y="770" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fv3sbJ6zsjo5ZStQyk5i-9" connectable="0" parent="fv3sbJ6zsjo5ZStQyk5i-8" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontSize=7;fontColor=#66B2FF;" value="Request a list of existing products" vertex="1">
+          <mxGeometry relative="1" x="-0.194" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fv3sbJ6zsjo5ZStQyk5i-10" edge="1" parent="1" source="fv3sbJ6zsjo5ZStQyk5i-14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;dashed=1;">
+          <mxGeometry relative="1" x="-0.1954" as="geometry">
+            <mxPoint x="1390" y="770" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fv3sbJ6zsjo5ZStQyk5i-11" connectable="0" parent="fv3sbJ6zsjo5ZStQyk5i-10" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontColor=#66B2FF;" value="&lt;font style=&quot;font-size: 7px;&quot;&gt;requests the deactivation of a product&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.6996" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fv3sbJ6zsjo5ZStQyk5i-12" edge="1" parent="1" source="fv3sbJ6zsjo5ZStQyk5i-14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.505;entryY=0.027;entryDx=0;entryDy=0;dashed=1;" target="fv3sbJ6zsjo5ZStQyk5i-19">
+          <mxGeometry relative="1" x="-0.457" as="geometry">
+            <mxPoint x="750" y="665" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fv3sbJ6zsjo5ZStQyk5i-13" connectable="0" parent="fv3sbJ6zsjo5ZStQyk5i-12" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontColor=#66B2FF;" value="&lt;font style=&quot;font-size: 7px;&quot;&gt;request the update of an existing product&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.3521" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fv3sbJ6zsjo5ZStQyk5i-14" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#66B2FF;" value="&lt;b&gt;Product Controller&lt;/b&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 8px;&quot;&gt;component jpa/spring&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 7px;&quot;&gt;&lt;br&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;responsible for database operations: create, update, list, findb and soft delete&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="190" x="870" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="fv3sbJ6zsjo5ZStQyk5i-15" edge="1" parent="1" source="fv3sbJ6zsjo5ZStQyk5i-16" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;fontColor=#66B2FF;" target="fv3sbJ6zsjo5ZStQyk5i-3" value="&lt;font style=&quot;font-size: 7px;&quot;&gt;Sends payload to adapter&amp;nbsp;&lt;/font&gt;&lt;span style=&quot;font-size: 7px; background-color: transparent; color: light-dark(rgb(102, 178, 255), rgb(37, 102, 168));&quot;&gt;for creation&lt;/span&gt;">
+          <mxGeometry relative="1" x="-0.7267" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="541" y="955" />
+            </Array>
+            <mxPoint x="541" y="1070" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fv3sbJ6zsjo5ZStQyk5i-16" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#66B2FF;" value="&lt;b&gt;Product Create Usecase&lt;/b&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 8px;&quot;&gt;component Spring bean&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 7px;&quot;&gt;&lt;br&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;Responsible for treatment of business rules and calling the repository&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="190" x="446" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="fv3sbJ6zsjo5ZStQyk5i-17" edge="1" parent="1" source="fv3sbJ6zsjo5ZStQyk5i-19" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;endArrow=none;endFill=0;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="753" y="950" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fv3sbJ6zsjo5ZStQyk5i-18" connectable="0" parent="fv3sbJ6zsjo5ZStQyk5i-17" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontColor=#66B2FF;fontSize=7;" value="sends updated product to repository" vertex="1">
+          <mxGeometry relative="1" x="0.0333" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fv3sbJ6zsjo5ZStQyk5i-19" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#66B2FF;" value="&lt;b&gt;Product Update Usecase&lt;/b&gt;&lt;br&gt;&lt;div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 8px;&quot;&gt;component Spring bean&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 7px;&quot;&gt;&lt;br&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;Responsible for treatment of business rules and calling the repository&lt;/font&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="190" x="658" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="fv3sbJ6zsjo5ZStQyk5i-20" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=1;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" target="fv3sbJ6zsjo5ZStQyk5i-3">
+          <mxGeometry relative="1" x="-0.5445" as="geometry">
+            <Array as="points">
+              <mxPoint x="1390" y="830" />
+              <mxPoint x="1390" y="955" />
+            </Array>
+            <mxPoint x="1389" y="830" as="sourcePoint" />
+            <mxPoint x="1055" y="950.0100806451613" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fv3sbJ6zsjo5ZStQyk5i-21" connectable="0" parent="fv3sbJ6zsjo5ZStQyk5i-20" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontColor=#66B2FF;" value="&lt;font style=&quot;font-size: 7px;&quot;&gt;disable a product from the DB&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.7767" y="-2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fv3sbJ6zsjo5ZStQyk5i-22" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#66B2FF;" value="&lt;b&gt;Product SoftDelete Usecase&lt;/b&gt;&lt;br&gt;&lt;div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 8px;&quot;&gt;component Spring bean&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 7px;&quot;&gt;&lt;br&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;Responsible for treatment of business rules and calling the repository&lt;/font&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="190" x="1294" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="fv3sbJ6zsjo5ZStQyk5i-23" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=1;entryY=0.5;entryDx=0;entryDy=0;dashed=1;" target="fv3sbJ6zsjo5ZStQyk5i-3">
+          <mxGeometry relative="1" x="-0.8333" as="geometry">
+            <Array as="points">
+              <mxPoint x="1180" y="955" />
+            </Array>
+            <mxPoint x="1180" y="840" as="sourcePoint" />
+            <mxPoint x="1055" y="982.5000000000001" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fv3sbJ6zsjo5ZStQyk5i-24" connectable="0" parent="fv3sbJ6zsjo5ZStQyk5i-23" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontColor=#66B2FF;" value="&lt;font style=&quot;font-size: 7px;&quot;&gt;make a request from the DB using a SKU&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.6194" y="-2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fv3sbJ6zsjo5ZStQyk5i-25" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#66B2FF;" value="&lt;b&gt;Product FindBy Usecase&lt;/b&gt;&lt;br&gt;&lt;div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 8px;&quot;&gt;component Spring bean&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 7px;&quot;&gt;&lt;br&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;Responsible for treatment of business rules and calling the repository&lt;/font&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="190" x="1082" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="fv3sbJ6zsjo5ZStQyk5i-26" edge="1" parent="1" source="fv3sbJ6zsjo5ZStQyk5i-28" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;dashed=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="965" y="920" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fv3sbJ6zsjo5ZStQyk5i-27" connectable="0" parent="fv3sbJ6zsjo5ZStQyk5i-26" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontColor=#66B2FF;" value="&lt;font style=&quot;font-size: 7px;&quot;&gt;Requests a list from the repository&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.2194" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fv3sbJ6zsjo5ZStQyk5i-28" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#66B2FF;" value="&lt;b&gt;Product List Usecase&lt;/b&gt;&lt;br&gt;&lt;div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 8px;&quot;&gt;component Spring bean&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 7px;&quot;&gt;&lt;br&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;Responsible for treatment of business rules and calling the repository&lt;/font&gt;&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="190" x="870" y="770" as="geometry" />
+        </mxCell>
+        <mxCell id="fv3sbJ6zsjo5ZStQyk5i-29" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;dashed=1;">
+          <mxGeometry relative="1" x="0.5556" as="geometry">
+            <Array as="points">
+              <mxPoint x="1180" y="665" />
+              <mxPoint x="1180" y="770" />
+            </Array>
+            <mxPoint x="1060" y="665" as="sourcePoint" />
+            <mxPoint x="1180" y="770" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fv3sbJ6zsjo5ZStQyk5i-30" connectable="0" parent="fv3sbJ6zsjo5ZStQyk5i-29" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontColor=#66B2FF;" value="&lt;font style=&quot;font-size: 7px;&quot;&gt;Search for an specific product&amp;nbsp;&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.4747" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fv3sbJ6zsjo5ZStQyk5i-31" edge="1" parent="1" source="fv3sbJ6zsjo5ZStQyk5i-33" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;dashed=1;" target="fv3sbJ6zsjo5ZStQyk5i-14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fv3sbJ6zsjo5ZStQyk5i-32" connectable="0" parent="fv3sbJ6zsjo5ZStQyk5i-31" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontColor=#66B2FF;" value="&lt;font style=&quot;font-size: 7px;&quot;&gt;UI Where the requests are made&lt;/font&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.2629" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="fv3sbJ6zsjo5ZStQyk5i-33" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#66B2FF;" value="&lt;b&gt;UI&lt;/b&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 8px;&quot;&gt;component Typescript/Angular&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 7px;&quot;&gt;&lt;br&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;backoffice inteface for storage management&amp;nbsp;&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="190" x="870" y="420" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
