@@ -1,6 +1,6 @@
-<mxfile host="Electron" pages="3">
-  <diagram id="vqUVogD_bwJDcmD2RQxX" name="store">
-    <mxGraphModel dx="1414" dy="841" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="4681" pageHeight="3300" math="0" shadow="0">
+<mxfile host="Electron" pages="2">
+  <diagram name="back-management-product" id="98JOCefAvY-n2Xb8Ye81">
+    <mxGraphModel dx="1683" dy="1001" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="4681" pageHeight="3300" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -205,8 +205,8 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram id="_9NSJpIzjt7NYRrBH05N" name="back-stock-management">
-    <mxGraphModel dx="1683" dy="1001" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="4681" pageHeight="3300" math="0" shadow="0">
+  <diagram id="_9NSJpIzjt7NYRrBH05N" name="back-management-storage">
+    <mxGraphModel dx="680" dy="404" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="4681" pageHeight="3300" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
