@@ -1,4 +1,4 @@
-package br.com.back.storage.management;
+package br.com.back.stock.management;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
