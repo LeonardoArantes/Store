@@ -15,5 +15,7 @@
     <modules>
         <module>back-product-management</module>
         <module>back-stock-management</module>
+        <module>back-order-management</module>
     </modules>
 </project>
+

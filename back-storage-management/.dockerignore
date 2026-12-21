@@ -1,7 +1,0 @@
-target
-.idea
-.git
-.mvn
-*.iml
-README.MD
-TODO.MD
