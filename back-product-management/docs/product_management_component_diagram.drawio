@@ -1,6 +1,6 @@
-<mxfile host="Electron" pages="2">
-  <diagram name="back-management-product" id="98JOCefAvY-n2Xb8Ye81">
-    <mxGraphModel dx="1683" dy="1001" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="4681" pageHeight="3300" math="0" shadow="0">
+<mxfile host="Electron" pages="3">
+  <diagram id="vqUVogD_bwJDcmD2RQxX" name="store">
+    <mxGraphModel dx="1704" dy="1013" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="4681" pageHeight="3300" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -22,13 +22,51 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="A8mvg8B1sNCs6DwJZadn-2" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.database;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#0000CC;" value="&lt;div&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;br&gt;&lt;/font&gt;&lt;/div&gt;&lt;font style=&quot;&quot;&gt;&lt;b style=&quot;&quot;&gt;&lt;div style=&quot;&quot;&gt;&lt;b style=&quot;background-color: transparent;&quot;&gt;&lt;font style=&quot;font-size: 17px;&quot;&gt;stock&lt;/font&gt;&lt;/b&gt;&lt;/div&gt;&lt;/b&gt;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 6px;&quot;&gt;[Container: PostgreSQL database scheme]&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;stock information of products i.e: amount and reservations&lt;/font&gt;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="120" width="190" x="2390" y="1470" as="geometry" />
+          <mxGeometry height="120" width="190" x="1980" y="1400" as="geometry" />
         </mxCell>
         <mxCell id="A8mvg8B1sNCs6DwJZadn-4" edge="1" parent="1" source="A8mvg8B1sNCs6DwJZadn-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;dashed=1;" target="A8mvg8B1sNCs6DwJZadn-2">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
+        <mxCell id="3l3toKU0Ihv9vwztdp9j-7" connectable="0" parent="A8mvg8B1sNCs6DwJZadn-4" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontColor=#0000CC;" value="upsert" vertex="1">
+          <mxGeometry relative="1" x="-0.0864" y="2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
         <mxCell id="A8mvg8B1sNCs6DwJZadn-3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#0000CC;" value="&lt;b&gt;back-stock-management&lt;/b&gt;&lt;div&gt;&lt;font style=&quot;font-size: 8px;&quot;&gt;component jpa/spring&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 7px;&quot;&gt;&lt;br&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;backend implementation for operations on stock database&lt;/font&gt;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="70" width="190" x="2390" y="1810" as="geometry" />
+          <mxGeometry height="70" width="190" x="2390" y="1425" as="geometry" />
+        </mxCell>
+        <mxCell id="store-new-back-purchase-management" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#0000CC;" value="&lt;b&gt;back-purchase-management&lt;/b&gt;&lt;div&gt;&lt;font style=&quot;font-size: 8px;&quot;&gt;component Java 25 / Spring / JPA / RabbitMQ&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 7px;&quot;&gt;&lt;br&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 9px;&quot;&gt;Manages product purchases&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="190" x="2720" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="store-new-order-db" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.database;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#0000CC;" value="&lt;div&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;br&gt;&lt;/font&gt;&lt;/div&gt;&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;b&gt;Order&lt;/b&gt;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 6px;&quot;&gt;[Container: PostgreSQL database scheme]&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 6px;&quot;&gt;&lt;br&gt;&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;font-size: x-small;&quot;&gt;Stores and updates purchase orders&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="120" width="190" x="2720" y="1190" as="geometry" />
+        </mxCell>
+        <mxCell id="store-new-purchase-order-edge" edge="1" parent="1" source="store-new-back-purchase-management" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;endArrow=classic;endFill=1;fontColor=#0000CC;" target="store-new-order-db" value="saves&lt;br&gt;updates">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="3l3toKU0Ihv9vwztdp9j-4" edge="1" parent="1" source="3l3toKU0Ihv9vwztdp9j-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;dashed=1;" target="A8mvg8B1sNCs6DwJZadn-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="3l3toKU0Ihv9vwztdp9j-6" connectable="0" parent="3l3toKU0Ihv9vwztdp9j-4" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontColor=#0000CC;" value="Consumes" vertex="1">
+          <mxGeometry relative="1" x="-0.0294" y="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="3l3toKU0Ihv9vwztdp9j-1" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.direct_data;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#0000CC;" value="&lt;font style=&quot;font-size: 18px;&quot;&gt;&lt;b&gt;update-stock&lt;/b&gt;&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 8px;&quot;&gt;[RabbitMQ]&lt;/font&gt;&lt;/div&gt;&lt;div&gt;&lt;br&gt;&lt;/div&gt;&lt;div&gt;&lt;font style=&quot;font-size: 10px;&quot;&gt;transport the message to stock&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="190" x="2720" y="1425" as="geometry" />
+        </mxCell>
+        <mxCell id="3l3toKU0Ihv9vwztdp9j-2" edge="1" parent="1" source="store-new-back-purchase-management" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;dashed=1;" target="3l3toKU0Ihv9vwztdp9j-1">
+          <mxGeometry relative="1" x="0.2651" as="geometry">
+            <Array as="points">
+              <mxPoint x="2960" y="915" />
+              <mxPoint x="2960" y="1460" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="3l3toKU0Ihv9vwztdp9j-3" connectable="0" parent="3l3toKU0Ihv9vwztdp9j-2" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=fontFamily,fontSize,fontStyle,textOpacity,labelBorderColor,labelBorderWidth,labelBackgroundColor,defaultLabelBackgroundColor,labelPadding;defaultLabelBackgroundColor=page;labelPadding=0 4;fontColor=#0000CC;" value="publishes" vertex="1">
+          <mxGeometry relative="1" x="0.169" y="-2" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
         </mxCell>
       </root>
     </mxGraphModel>
@@ -205,8 +243,8 @@
       </root>
     </mxGraphModel>
   </diagram>
-  <diagram id="_9NSJpIzjt7NYRrBH05N" name="back-management-storage">
-    <mxGraphModel dx="680" dy="404" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="4681" pageHeight="3300" math="0" shadow="0">
+  <diagram id="_9NSJpIzjt7NYRrBH05N" name="back-stock-management">
+    <mxGraphModel dx="1683" dy="1001" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="4681" pageHeight="3300" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
