@@ -12,7 +12,7 @@
 
 ## 1. Atividade
 
-**atividade principal:** Criação de endpoint genérico
+**atividade principal:** <Criação de endpoint genérico>
 
 **objetivo de negócio:** <por que o endpoint existe e qual problema resolve>
 
@@ -105,7 +105,7 @@
 
 **entidade/tabela:** <nome, colunas, tipos, constraints, índices>
 
-**migração:** <criar script Flyway/Liquibase? sim/não>
+**migração:** <criar script Flyway sim/não>
 
 **relacionamentos:** <cardinalidade e comportamento de cascade>
 
