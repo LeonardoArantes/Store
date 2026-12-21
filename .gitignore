@@ -42,3 +42,6 @@ mvnw
 .env
 
 docker.sh
+
+skill-usage.md
+STOCK_PLANNING.txt
