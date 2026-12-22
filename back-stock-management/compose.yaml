@@ -3,8 +3,8 @@ services:
     image: rabbitmq:4-management
     restart: unless-stopped
     environment:
-      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USERNAME:-stock}
-      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:-stock-local}
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USERNAME}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD}
     ports:
       - "5672:5672"
       - "15672:15672"
@@ -27,12 +27,12 @@ services:
     environment:
       SPRING_FLYWAY_BASELINE_ON_MIGRATE: "true"
       SPRING_FLYWAY_BASELINE_VERSION: "3"
-      STOCK_UPDATE: ${STOCK_UPDATE:-stock-update}
+      STOCK_UPDATE: ${STOCK_UPDATE}
       RABBITMQ_HOST: rabbitmq
       RABBITMQ_PORT: 5672
-      RABBITMQ_USERNAME: ${RABBITMQ_USERNAME:-stock}
-      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:-stock-local}
-      DB_URL: jdbc:postgresql://host.docker.internal:${DB_PORT:-5432}/${DB_PRODUCT_MANAGEMENT:-product_management_db}
+      RABBITMQ_USERNAME: ${RABBITMQ_USERNAME}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD}
+      DB_URL: jdbc:postgresql://host.docker.internal:${DB_PORT}/${DB_PRODUCT_MANAGEMENT}
     extra_hosts:
       - "host.docker.internal:host-gateway"
     depends_on:
@@ -45,3 +45,4 @@ services:
 
 networks:
   stock-services:
+    name: store-stock-services
