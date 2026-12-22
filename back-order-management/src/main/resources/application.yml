@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: back-order-management
+  config:
+    import: optional:file:./.env[.properties]
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+  flyway:
+    table: flyway_schema_history_order
+    baseline-on-migrate: true
+    baseline-version: 0
+  amqp:
+    rabbitmq:
+      host: ${RABBITMQ_HOST}
+      port: ${RABBITMQ_PORT}
+      username: ${RABBITMQ_USERNAME}
+      password: ${RABBITMQ_PASSWORD}
+
+stock:
+  update:
+    queue: ${STOCK_UPDATE}
