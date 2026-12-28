@@ -1,0 +1,29 @@
+services:
+  back-order-management:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: back-order-management:local
+    restart: unless-stopped
+    env_file:
+      - ../.env
+    environment:
+      DB_URL: jdbc:postgresql://host.docker.internal:${DB_PORT}/${DB_PRODUCT_MANAGEMENT}
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      STOCK_UPDATE: ${STOCK_UPDATE}
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USERNAME: ${RABBITMQ_USERNAME}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "${ORDER_APP_PORT:-8083}:8080"
+    networks:
+      - stock-services
+
+networks:
+  stock-services:
+    external: true
+    name: store-stock-services
