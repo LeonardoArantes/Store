@@ -1,4 +1,4 @@
-﻿package br.com.back.order.management;
+package br.com.back.order.management;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

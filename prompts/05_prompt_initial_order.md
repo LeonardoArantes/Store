@@ -76,6 +76,7 @@ Os status `ORDER_APPROVED`, `ORDER_APPROVED_LESS_ITEMS` (nome provisório) e `OR
 ```json
 {
    "eventType": "ORDER_RECEIVED",
+   "supplier": "string",
    "orderId": 1,
    "items": [
       { "sku": "string", "quantity": 1 }
@@ -88,6 +89,7 @@ Os status `ORDER_APPROVED`, `ORDER_APPROVED_LESS_ITEMS` (nome provisório) e `OR
 ```json
 {
    "eventType": "ORDER_WAITING_PAYMENT",
+   "supplier": "string",
    "orderId": 1
 }
 ```
@@ -130,7 +132,7 @@ Os status `ORDER_APPROVED`, `ORDER_APPROVED_LESS_ITEMS` (nome provisório) e `OR
 | Campo | tipo | Obrigatório | Validações |
 |-------|------|-------------|------------|
 | eventType | string (enum) | sim | Deve ser um dos tipos de evento listados |
-| supplier | string | sim (`ORDER_ISSUED`) | Não nulo, não vazio |
+| supplier | string | sim (todos os eventos) | Não nulo, não vazio |
 | items | lista | sim (`ORDER_ISSUED` e `ORDER_RECEIVED`) | Pelo menos 1 item; **sem SKU repetido** (400) |
 | items[].sku | string | sim | Não vazio; deve existir e estar ativo no serviço de Product |
 | items[].quantity | inteiro | sim | Maior que zero |

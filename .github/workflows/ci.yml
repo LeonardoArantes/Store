@@ -6,7 +6,59 @@ on:
   pull_request:
     types: [opened, synchronize, reopened]
 jobs:
+  changes:
+    name: Detect changed services
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      services: ${{ steps.detect.outputs.services }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 0
+      - name: Detect changed services
+        id: detect
+        env:
+          SERVICES: back-product-management back-stock-management back-order-management   # novos serviços entram aqui
+          EVENT_NAME: ${{ github.event_name }}
+          PUSH_BEFORE: ${{ github.event.before }}
+        run: |
+          # No PR, HEAD é o merge com a branch de destino, então HEAD^1 é o destino.
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            base="HEAD^1"
+          else
+            base="$PUSH_BEFORE"
+          fi
+
+          # Sem base válida (branch nova ou force push), ou se o próprio CI mudou, executa todos.
+          if ! git rev-parse --verify --quiet "${base}^{commit}" > /dev/null; then
+            echo "Base de comparação não encontrada: executando todos os serviços."
+            selected="$SERVICES"
+          elif ! git diff --quiet "$base" HEAD -- .github/workflows/ci.yml; then
+            echo "O workflow de CI mudou: executando todos os serviços."
+            selected="$SERVICES"
+          else
+            selected=""
+            for service in $SERVICES; do
+              if ! git diff --quiet "$base" HEAD -- "$service/"; then
+                selected="$selected $service"
+              fi
+            done
+          fi
+
+          # Monta a lista em JSON, por exemplo ["back-order-management"].
+          services=""
+          for service in $selected; do
+            services="${services:+$services,}\"$service\""
+          done
+          services="[$services]"
+          echo "Serviços a executar: $services"
+          echo "services=$services" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: changes
+    if: needs.changes.outputs.services != '[]'
     name: Build and analyze (${{ matrix.service }})
     runs-on: ubuntu-latest
     permissions:
@@ -15,8 +67,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        service: [back-product-management, 
-                  back-stock-management]   # novos serviços entram aqui
+        service: ${{ fromJSON(needs.changes.outputs.services) }}
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
