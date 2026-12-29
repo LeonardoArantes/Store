@@ -11,9 +11,9 @@
 	</parent>
 
 	<groupId>br.com.back.order.management</groupId>
-	<artifactId>Back Order Management</artifactId>
+	<artifactId>back-order-management</artifactId>
 	<version>0.0.1</version>
-	<name>back-order-management</name>
+	<name>Back Order Management</name>
 	<description>API backend para gerenciamento de pedidos</description>
 	<url>https://github.com/LeonardoArantes/Store</url>
 
