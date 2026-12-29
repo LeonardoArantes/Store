@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="125 112 800 1003" width="800" height="1003" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="back-order-management component diagram">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#5E5E5E" stroke-width="1.2"/></marker></defs>
+<rect x="125" y="112" width="800" height="1003" fill="#FFFFFF"/>
+<rect x="150.0" y="235.0" width="750.0" height="687.5" rx="12.0" fill="none" stroke="#878787" stroke-dasharray="4 4"/>
+<text x="166.0" y="261.1" font-size="17.0" fill="#444444" font-weight="bold">back-order-management</text>
+<text x="166.0" y="274.4" font-size="10" fill="#444444">[Container: Spring Boot]</text>
+<rect x="175.0" y="625.0" width="700.0" height="145.0" rx="12.0" fill="none" stroke="#7F77DD"/>
+<text x="191.0" y="644.0" font-size="10" fill="#3C3489">Handlers: one per event type (HandlerUsecase suffix)</text>
+<rect x="400.0" y="137.5" width="250.0" height="62.5" rx="7.0" fill="#EFEFEF" stroke="#5E5E5E"/>
+<text x="525.0" y="168.7" font-size="17.0" fill="#444444" font-weight="bold" text-anchor="middle">API client</text>
+<text x="525.0" y="182.8" font-size="10" fill="#444444" text-anchor="middle">POST /order/events</text>
+<rect x="400.0" y="282.5" width="250.0" height="70.0" rx="7.0" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="525.0" y="317.4" font-size="17.0" fill="#085041" font-weight="bold" text-anchor="middle">OrderEventController</text>
+<text x="525.0" y="331.6" font-size="10" fill="#085041" text-anchor="middle">Receives the HTTP event</text>
+<rect x="175.0" y="397.5" width="170.0" height="70.0" rx="7.0" fill="#EEEDFE" stroke="#534AB7"/>
+<text x="260.0" y="432.4" font-size="17.0" fill="#3C3489" font-weight="bold" text-anchor="middle">Validation</text>
+<text x="260.0" y="446.6" font-size="10" fill="#3C3489" text-anchor="middle">Validates the event</text>
+<rect x="385.0" y="397.5" width="280.0" height="70.0" rx="7.0" fill="#EEEDFE" stroke="#534AB7"/>
+<text x="525.0" y="432.4" font-size="17.0" fill="#3C3489" font-weight="bold" text-anchor="middle">ProcessOrderEventUsecase</text>
+<text x="525.0" y="446.6" font-size="10" fill="#3C3489" text-anchor="middle">Coordinates the processing</text>
+<rect x="705.0" y="397.5" width="170.0" height="70.0" rx="7.0" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="790.0" y="432.4" font-size="17.0" fill="#085041" font-weight="bold" text-anchor="middle">LoggerAdapter</text>
+<text x="790.0" y="446.6" font-size="10" fill="#085041" text-anchor="middle">Writes logs</text>
+<rect x="345.0" y="512.5" width="360.0" height="70.0" rx="7.0" fill="#EEEDFE" stroke="#534AB7"/>
+<text x="525.0" y="547.4" font-size="17.0" fill="#3C3489" font-weight="bold" text-anchor="middle">OrderEventHandlerFactoryUsecase</text>
+<text x="525.0" y="561.5" font-size="10" fill="#3C3489" text-anchor="middle">Selects the handler by event type</text>
+<rect x="187.5" y="675.0" width="125.0" height="70.0" rx="7.0" fill="#EEEDFE" stroke="#534AB7"/>
+<text x="250.0" y="709.9" font-size="17.0" fill="#3C3489" font-weight="bold" text-anchor="middle">IssueOrder</text>
+<text x="250.0" y="724.0" font-size="10" fill="#3C3489" text-anchor="middle">Creates</text>
+<rect x="325.0" y="675.0" width="125.0" height="70.0" rx="7.0" fill="#EEEDFE" stroke="#534AB7"/>
+<text x="387.5" y="709.9" font-size="17.0" fill="#3C3489" font-weight="bold" text-anchor="middle">ReceiveOrder</text>
+<text x="387.5" y="724.0" font-size="10" fill="#3C3489" text-anchor="middle">Receives</text>
+<rect x="462.5" y="675.0" width="125.0" height="70.0" rx="7.0" fill="#EEEDFE" stroke="#534AB7"/>
+<text x="525.0" y="709.9" font-size="17.0" fill="#3C3489" font-weight="bold" text-anchor="middle">WaitPayment</text>
+<text x="525.0" y="724.0" font-size="10" fill="#3C3489" text-anchor="middle">Awaits payment</text>
+<rect x="600.0" y="675.0" width="125.0" height="70.0" rx="7.0" fill="#EEEDFE" stroke="#534AB7"/>
+<text x="662.5" y="709.9" font-size="17.0" fill="#3C3489" font-weight="bold" text-anchor="middle">FinalizeOrder</text>
+<text x="662.5" y="724.0" font-size="10" fill="#3C3489" text-anchor="middle">Finalizes</text>
+<rect x="737.5" y="675.0" width="125.0" height="70.0" rx="7.0" fill="#EEEDFE" stroke="#534AB7"/>
+<text x="800.0" y="709.9" font-size="17.0" fill="#3C3489" font-weight="bold" text-anchor="middle">CancelOrder</text>
+<text x="800.0" y="724.0" font-size="10" fill="#3C3489" text-anchor="middle">Cancels</text>
+<rect x="187.5" y="825.0" width="275.0" height="70.0" rx="7.0" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="325.0" y="859.9" font-size="17.0" fill="#085041" font-weight="bold" text-anchor="middle">OrderRepositoryAdapter</text>
+<text x="325.0" y="874.0" font-size="10" fill="#085041" text-anchor="middle">Reads and saves orders (JPA)</text>
+<rect x="506.25" y="825.0" width="312.5" height="70.0" rx="7.0" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="662.5" y="859.9" font-size="17.0" fill="#085041" font-weight="bold" text-anchor="middle">RabbitStockMessagePublisher</text>
+<text x="662.5" y="874.0" font-size="10" fill="#085041" text-anchor="middle">Publishes one item per message</text>
+<rect x="187.5" y="972.5" width="275.0" height="70.0" rx="7.0" fill="#EFEFEF" stroke="#5E5E5E"/>
+<text x="325.0" y="1007.4" font-size="17.0" fill="#444444" font-weight="bold" text-anchor="middle">PostgreSQL</text>
+<text x="325.0" y="1021.5" font-size="10" fill="#444444" text-anchor="middle">order_table, order_items</text>
+<rect x="506.25" y="972.5" width="312.5" height="70.0" rx="7.0" fill="#EFEFEF" stroke="#5E5E5E"/>
+<text x="662.5" y="1007.4" font-size="17.0" fill="#444444" font-weight="bold" text-anchor="middle">RabbitMQ</text>
+<text x="662.5" y="1021.5" font-size="10" fill="#444444" text-anchor="middle">stock-update queue</text>
+<rect x="187.5" y="1070.0" width="15.0" height="15.0" rx="0.0" fill="#EEEDFE" stroke="#534AB7"/>
+<text x="209.5" y="1081.0" font-size="11" fill="#444444">Core</text>
+<rect x="375.0" y="1070.0" width="15.0" height="15.0" rx="0.0" fill="#E1F5EE" stroke="#0F6E56"/>
+<text x="397.0" y="1081.0" font-size="11" fill="#444444">Adapters</text>
+<rect x="562.5" y="1070.0" width="15.0" height="15.0" rx="0.0" fill="#EFEFEF" stroke="#5E5E5E"/>
+<text x="584.5" y="1081.0" font-size="11" fill="#444444">External</text>
+<path d="M525.0 200.0 L525.0 282.5" fill="none" stroke="#5E5E5E" marker-end="url(#a)"/>
+<path d="M525.0 352.5 L525.0 397.5" fill="none" stroke="#5E5E5E" marker-end="url(#a)"/>
+<path d="M525.0 467.5 L525.0 512.5" fill="none" stroke="#5E5E5E" marker-end="url(#a)"/>
+<path d="M525.0 582.5 L525.0 625.0" fill="none" stroke="#5E5E5E" marker-end="url(#a)"/>
+<path d="M662.5 745.0 L662.5 825.0" fill="none" stroke="#5E5E5E" marker-end="url(#a)"/>
+<path d="M325.0 895.0 L325.0 972.5" fill="none" stroke="#5E5E5E" marker-end="url(#a)"/>
+<path d="M662.5 895.0 L662.5 972.5" fill="none" stroke="#5E5E5E" marker-end="url(#a)"/>
+<path d="M385.0 432.5 L345.0 432.5" fill="none" stroke="#5E5E5E" marker-end="url(#a)"/>
+<path d="M665.0 432.5 L705.0 432.5" fill="none" stroke="#5E5E5E" marker-end="url(#a)"/>
+<path d="M325.0 770.0 L325.0 825.0" fill="none" stroke="#5E5E5E" marker-end="url(#a)"/>
+</svg>

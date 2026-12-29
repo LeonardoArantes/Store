@@ -1,0 +1,109 @@
+<mxfile host="Electron" pages="1">
+  <diagram id="back-order-management-components" name="back-order-management">
+    <mxGraphModel dx="1704" dy="1013" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="4681" pageHeight="3300" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="bom-container" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=24;fillColor=none;align=left;verticalAlign=top;spacingLeft=14;spacingTop=6;dashed=1;strokeColor=#878787;fontColor=#444444;" value="&lt;div style=&quot;font-size: 17px;&quot;&gt;&lt;b&gt;back-order-management&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size: 7px;&quot;&gt;[Container: Spring Boot]&lt;/div&gt;" vertex="1">
+          <mxGeometry height="687.5" width="750" x="150" y="235" as="geometry" />
+        </mxCell>
+        <mxCell id="bom-handlers" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=24;fillColor=none;align=left;verticalAlign=top;spacingLeft=14;spacingTop=6;strokeColor=#7F77DD;fontColor=#3C3489;" value="&lt;div style=&quot;font-size: 9px;&quot;&gt;Handlers: one per event type (HandlerUsecase suffix)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="145" width="700" x="175" y="625" as="geometry" />
+        </mxCell>
+        <mxCell id="bom-client" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=1;spacing=0;fillColor=#EFEFEF;strokeColor=#5E5E5E;fontColor=#444444;" value="&lt;div style=&quot;font-size: 17px;&quot;&gt;&lt;b&gt;API client&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size: 9px;&quot;&gt;POST /order/events&lt;/div&gt;" vertex="1">
+          <mxGeometry height="62.5" width="250" x="400" y="137.5" as="geometry" />
+        </mxCell>
+        <mxCell id="bom-controller" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=1;spacing=0;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;" value="&lt;div style=&quot;font-size: 17px;&quot;&gt;&lt;b&gt;OrderEventController&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size: 9px;&quot;&gt;Receives the HTTP event&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="250" x="400" y="282.5" as="geometry" />
+        </mxCell>
+        <mxCell id="bom-validation" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=1;spacing=0;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#3C3489;" value="&lt;div style=&quot;font-size: 17px;&quot;&gt;&lt;b&gt;Validation&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size: 9px;&quot;&gt;Validates the event&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="170" x="175" y="397.5" as="geometry" />
+        </mxCell>
+        <mxCell id="bom-usecase" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=1;spacing=0;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#3C3489;" value="&lt;div style=&quot;font-size: 17px;&quot;&gt;&lt;b&gt;ProcessOrderEventUsecase&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size: 9px;&quot;&gt;Coordinates the processing&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="280" x="385" y="397.5" as="geometry" />
+        </mxCell>
+        <mxCell id="bom-logger" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=1;spacing=0;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;" value="&lt;div style=&quot;font-size: 17px;&quot;&gt;&lt;b&gt;LoggerAdapter&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size: 9px;&quot;&gt;Writes logs&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="170" x="705" y="397.5" as="geometry" />
+        </mxCell>
+        <mxCell id="bom-factory" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=1;spacing=0;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#3C3489;" value="&lt;div style=&quot;font-size: 17px;&quot;&gt;&lt;b&gt;OrderEventHandlerFactoryUsecase&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size: 9px;&quot;&gt;Selects the handler by event type&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="360" x="345" y="512.5" as="geometry" />
+        </mxCell>
+        <mxCell id="bom-issue" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=1;spacing=0;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#3C3489;" value="&lt;div style=&quot;font-size: 17px;&quot;&gt;&lt;b&gt;IssueOrder&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size: 9px;&quot;&gt;Creates&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="125" x="187.5" y="675" as="geometry" />
+        </mxCell>
+        <mxCell id="bom-receive" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=1;spacing=0;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#3C3489;" value="&lt;div style=&quot;font-size: 17px;&quot;&gt;&lt;b&gt;ReceiveOrder&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size: 9px;&quot;&gt;Receives&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="125" x="325" y="675" as="geometry" />
+        </mxCell>
+        <mxCell id="bom-wait" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=1;spacing=0;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#3C3489;" value="&lt;div style=&quot;font-size: 17px;&quot;&gt;&lt;b&gt;WaitPayment&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size: 9px;&quot;&gt;Awaits payment&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="125" x="462.5" y="675" as="geometry" />
+        </mxCell>
+        <mxCell id="bom-finalize" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=1;spacing=0;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#3C3489;" value="&lt;div style=&quot;font-size: 17px;&quot;&gt;&lt;b&gt;FinalizeOrder&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size: 9px;&quot;&gt;Finalizes&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="125" x="600" y="675" as="geometry" />
+        </mxCell>
+        <mxCell id="bom-cancel" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=1;spacing=0;fillColor=#EEEDFE;strokeColor=#534AB7;fontColor=#3C3489;" value="&lt;div style=&quot;font-size: 17px;&quot;&gt;&lt;b&gt;CancelOrder&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size: 9px;&quot;&gt;Cancels&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="125" x="737.5" y="675" as="geometry" />
+        </mxCell>
+        <mxCell id="bom-repo" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=1;spacing=0;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;" value="&lt;div style=&quot;font-size: 17px;&quot;&gt;&lt;b&gt;OrderRepositoryAdapter&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size: 9px;&quot;&gt;Reads and saves orders (JPA)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="275" x="187.5" y="825" as="geometry" />
+        </mxCell>
+        <mxCell id="bom-publisher" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=1;spacing=0;fillColor=#E1F5EE;strokeColor=#0F6E56;fontColor=#085041;" value="&lt;div style=&quot;font-size: 17px;&quot;&gt;&lt;b&gt;RabbitStockMessagePublisher&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size: 9px;&quot;&gt;Publishes one item per message&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="312.5" x="506.25" y="825" as="geometry" />
+        </mxCell>
+        <mxCell id="bom-postgres" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=1;spacing=0;fillColor=#EFEFEF;strokeColor=#5E5E5E;fontColor=#444444;" value="&lt;div style=&quot;font-size: 17px;&quot;&gt;&lt;b&gt;PostgreSQL&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size: 9px;&quot;&gt;order_table, order_items&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="275" x="187.5" y="972.5" as="geometry" />
+        </mxCell>
+        <mxCell id="bom-rabbit" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=1;spacing=0;fillColor=#EFEFEF;strokeColor=#5E5E5E;fontColor=#444444;" value="&lt;div style=&quot;font-size: 17px;&quot;&gt;&lt;b&gt;RabbitMQ&lt;/b&gt;&lt;/div&gt;&lt;div style=&quot;font-size: 9px;&quot;&gt;stock-update queue&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="312.5" x="506.25" y="972.5" as="geometry" />
+        </mxCell>
+        <mxCell id="bom-legend-p" parent="1" style="rounded=0;html=1;fillColor=#EEEDFE;strokeColor=#534AB7;" value="" vertex="1">
+          <mxGeometry height="15" width="15" x="187.5" y="1070" as="geometry" />
+        </mxCell>
+        <mxCell id="bom-legend-p-text" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=9;fontColor=#444444;" value="Core" vertex="1">
+          <mxGeometry height="25" width="137.5" x="207.5" y="1065" as="geometry" />
+        </mxCell>
+        <mxCell id="bom-legend-t" parent="1" style="rounded=0;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;" value="" vertex="1">
+          <mxGeometry height="15" width="15" x="375" y="1070" as="geometry" />
+        </mxCell>
+        <mxCell id="bom-legend-t-text" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=9;fontColor=#444444;" value="Adapters" vertex="1">
+          <mxGeometry height="25" width="137.5" x="395" y="1065" as="geometry" />
+        </mxCell>
+        <mxCell id="bom-legend-g" parent="1" style="rounded=0;html=1;fillColor=#EFEFEF;strokeColor=#5E5E5E;" value="" vertex="1">
+          <mxGeometry height="15" width="15" x="562.5" y="1070" as="geometry" />
+        </mxCell>
+        <mxCell id="bom-legend-g-text" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=9;fontColor=#444444;" value="External" vertex="1">
+          <mxGeometry height="25" width="137.5" x="582.5" y="1065" as="geometry" />
+        </mxCell>
+        <mxCell id="bom-e-client-controller" edge="1" parent="1" source="bom-client" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;strokeColor=#5E5E5E;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="bom-controller">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bom-e-controller-usecase" edge="1" parent="1" source="bom-controller" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;strokeColor=#5E5E5E;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="bom-usecase">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bom-e-usecase-factory" edge="1" parent="1" source="bom-usecase" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;strokeColor=#5E5E5E;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="bom-factory">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bom-e-factory-handlers" edge="1" parent="1" source="bom-factory" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;strokeColor=#5E5E5E;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="bom-handlers">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bom-e-finalize-publisher" edge="1" parent="1" source="bom-finalize" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;strokeColor=#5E5E5E;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="bom-publisher">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bom-e-repo-postgres" edge="1" parent="1" source="bom-repo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;strokeColor=#5E5E5E;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="bom-postgres">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bom-e-publisher-rabbit" edge="1" parent="1" source="bom-publisher" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;strokeColor=#5E5E5E;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="bom-rabbit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bom-e-usecase-validation" edge="1" parent="1" source="bom-usecase" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;strokeColor=#5E5E5E;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" target="bom-validation">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bom-e-usecase-logger" edge="1" parent="1" source="bom-usecase" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;strokeColor=#5E5E5E;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="bom-logger">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bom-e-handlers-repo" edge="1" parent="1" source="bom-handlers" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;strokeColor=#5E5E5E;exitX=0.21429;exitY=1;entryX=0.5;entryY=0;" target="bom-repo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
