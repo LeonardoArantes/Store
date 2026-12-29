@@ -11,7 +11,7 @@
 	</parent>
 
 	<groupId>br.com.back.order.management</groupId>
-	<artifactId>back-order-management</artifactId>
+	<artifactId>Back Order Management</artifactId>
 	<version>0.0.1</version>
 	<name>back-order-management</name>
 	<description>API backend para gerenciamento de pedidos</description>
